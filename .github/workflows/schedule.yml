@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      simulate_refused_runner:
+        description: 'Test the fresh-runner retry: the first runner downloads the feed from an unreachable address and changes nothing'
+        type: boolean
+        default: false
   schedule:
     - cron: '23 4,10,16,22 * * *'
 
@@ -43,11 +48,22 @@ jobs:
     permissions:
       contents: write
       pages: write
-    steps:
+    outputs:
+      site-access-refused: ${{ steps.import.outputs.site-access-refused }}
+    env:
+      # The Hostinger CDN in front of bukiski-hram.net now and then refuses a
+      # single GitHub runner (no TCP answer, or 403/307/429 from hcdn); another
+      # runner gets in a minute later. If it refuses this one, change nothing
+      # here: refresh-retry repeats the job on a fresh runner (tools/lib/site-access.mjs).
+      FRESH_RUNNER_RETRY: 'available'
+      SIMULATE_REFUSED_RUNNER: ${{ github.event_name == 'workflow_dispatch' && inputs.simulate_refused_runner && 'true' || 'false' }}
+    steps: &refresh-steps
+      # Publication always starts from the latest main. A manual run on another
+      # branch is a dry run of that branch: nothing is pushed and Pages is not rebuilt.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: main
-          persist-credentials: true
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
+          persist-credentials: ${{ github.ref == 'refs/heads/main' }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version: '24'
@@ -55,8 +71,23 @@ jobs:
       - name: Import published parish events
         id: import
         continue-on-error: true
-        run: node tools/sync-schedule.mjs
+        run: |
+          set +e
+          node tools/sync-schedule.mjs
+          status=$?
+          set -e
+          # 75: only bukiski-hram.net was unreachable from this runner (tools/lib/site-access.mjs).
+          if [ "$status" -eq 75 ] && [ "$FRESH_RUNNER_RETRY" = available ]; then
+            echo 'site-access-refused=true' >> "$GITHUB_OUTPUT"
+            echo '::warning title=Hostinger CDN refused this runner::Nothing was changed from this runner; the job refresh-retry repeats the import on a fresh runner.'
+            exit 0
+          fi
+          if [ "$status" -eq 75 ]; then
+            echo '::error title=Hostinger CDN refused both runners::The parish feed could not be downloaded from two runners; the previous snapshot is kept.'
+          fi
+          exit "$status"
       - name: Build and verify before publication
+        if: steps.import.outputs.site-access-refused != 'true'
         run: |
           test -s data/parish-schedule.json
           node tools/build.mjs
@@ -64,6 +95,7 @@ jobs:
           node tools/check-site.mjs
           git diff --check
       - name: Save verified files for the existing Hostinger Git deployment
+        if: steps.import.outputs.site-access-refused != 'true' && github.ref == 'refs/heads/main'
         run: |
           git add data/parish-schedule.json js/data index.html ru lt en pl de ukr sitemap.xml
           if ! git diff --cached --quiet; then
@@ -75,6 +107,7 @@ jobs:
       # GITHUB_TOKEN commits do not automatically trigger a branch-based Pages build.
       # Request one explicitly without changing the existing Pages configuration.
       - name: Refresh the existing GitHub Pages mirror
+        if: steps.import.outputs.site-access-refused != 'true' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -84,3 +117,18 @@ jobs:
         run: |
           echo '::error::Parish import failed. The previous source timestamp was retained; the published site hides service times once that snapshot is stale.'
           exit 1
+
+  refresh-retry:
+    name: Refresh from a fresh runner
+    needs: refresh
+    if: needs.refresh.outputs.site-access-refused == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    env:
+      # Last attempt: a refusal here publishes the honest fallback and fails the run, as any other import error.
+      FRESH_RUNNER_RETRY: 'used'
+      SIMULATE_REFUSED_RUNNER: 'false'
+    steps: *refresh-steps
