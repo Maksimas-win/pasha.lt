@@ -60,7 +60,7 @@
 
 | Данные | Значение | Источник |
 |---|---|---|
-| Адрес | Sodų g. 8, Bukiškis, LT-14180, Avižienių sen., Vilniaus r. sav. | Задание прихода; индекс — bukiski-hram.net |
+| Адрес | Sodų g. 8, Bukiškis, LT-14182, Avižienių sen., Vilniaus r. sav. | Подтверждено приходом 24.12.2026 по адресу дома ([Sodų g. 8](https://ntid.lt/sodu-g-8-bukiskis)) |
 | Телефон | +370 636 93 506 | Задание прихода; совпадает с bukiski-hram.net |
 | Координаты | 54.76091, 25.207621 | Ссылка «Маршрут» на bukiski-hram.net (13.10.2026) |
 | Литовское название | Bukiškio Kristaus Gimimo stačiatikių bažnyčia | По образцу названия прихода на bukiski-hram.net: «Bukiškio stačiatikių Kristaus Gimimo parapija». **Требует подтверждения.** |
