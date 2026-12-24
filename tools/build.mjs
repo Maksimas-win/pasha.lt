@@ -366,6 +366,21 @@ function scripts(file, lang) {
 
 /* ── страницы ────────────────────────────────────────────── */
 
+// This seasonal link is built once. The Paschal countdown does not replace the directions.
+const busLabels = {
+  "ru": "Автобусы к храму · 27.12.2026 – 10.01.2027",
+  "lt": "Autobusu į bažnyčią · 27.12.2026 – 10.01.2027",
+  "en": "Buses to church · 27.12.2026 – 10.01.2027",
+  "pl": "Autobusem do cerkwi · 27.12.2026 – 10.01.2027",
+  "uk": "Автобуси до храму · 27.12.2026 – 10.01.2027",
+  "de": "Mit dem Bus zur Kirche · 27.12.2026 – 10.01.2027"
+};
+function routeWithBus(ctx) {
+  const marker = '<p class="route-card__note">';
+  const link = `<p><a class="btn btn--outline" href="https://hram.lt/bus/guide/${ctx.lang}.html" target="_blank" rel="noopener noreferrer">${esc(busLabels[ctx.lang])} ↗</a></p>`;
+  return C.renderRoute(ctx).replace(marker, link + marker);
+}
+
 function buildRegionPage(file) {
   const { id, lang } = pageOf(file);
   const t = i18n[lang];
@@ -383,7 +398,7 @@ function buildRegionPage(file) {
     countdown: C.renderCountdown(ctx),
     schedule: C.renderSchedule(ctx),
     blessing: C.renderBlessing(ctx),
-    route: C.renderRoute(ctx),
+    route: routeWithBus(ctx),
     cycle: C.renderCycle(ctx),
     greetings: greetings(lang),
     articles: articles(lang),
@@ -445,7 +460,7 @@ ${C.renderCycle(ctx)}
     </figure>
   </div>
 </section>${cards}
-${C.renderRoute(ctx)}
+${routeWithBus(ctx)}
 <section class="section closing" aria-labelledby="closing-heading">
   <div class="container closing__inner">
     <h2 class="closing__title" id="closing-heading">${esc(h.closingTitle)}</h2>
