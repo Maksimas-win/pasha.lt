@@ -40,7 +40,7 @@ for (const [f, s] of Object.entries(html)) {
   // Регионы заполнены
   for (const m of s.matchAll(/<!-- @region ([\w-]+) -->\s*<!-- @\/region \1 -->/g)) err(f, `пустой регион «${m[1]}» — запустите node tools/build.mjs`);
   if (/Загрузка расписания/.test(s)) err(f, 'остался блок «Загрузка расписания…»');
-  if (/11 апреля|12 апреля|11\/12|balandžio 11|April 11|11 kwietnia|11 квітня|11\. April|2026-04-1[12]/.test(s)) err(f, 'остались даты Пасхи 2026');
+  if (/(?:1[12] апреля|1[12] April|1[12] kwietnia|1[12] квітня|1[12]\. April) 2026|2026 m\. balandžio 1[12]|2026-04-1[12]/.test(s)) err(f, 'остались даты Пасхи 2026');
   if (/includes\.js/.test(s)) err(f, 'ссылка на удалённый includes.js');
   // lang, title, description, canonical
   const lang = (s.match(/<html lang="([^"]+)"/) || [])[1];

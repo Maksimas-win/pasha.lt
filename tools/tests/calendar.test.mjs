@@ -186,3 +186,37 @@ test('Обедница нигде не названа литургией', () =>
     assert.doesNotMatch(i18n[lang].types.typika.name, /liturg|литург|літург/i, lang);
   }
 });
+
+test('Путь к Пасхе 2027: подготовка, пост, Страстная и дни после Пасхи', () => {
+  const p = C.getPath(site, at('2026-12-25T12:00:00+02:00'));
+  const d = Object.fromEntries(p.items.map((i) => [i.id, iso(i.date) + (i.end !== i.offset ? '/' + iso(i.endDate) : '')]));
+  // Сверено с опубликованными календарями на 2027 год (docs/content-sources.md)
+  assert.deepEqual([d.zacchaeus, d.publican, d.prodigal, d.memorial, d.judgment, d.cheese, d.forgiveness],
+    ['2027-02-14', '2027-02-21', '2027-02-28', '2027-03-06', '2027-03-07', '2027-03-08/2027-03-14', '2027-03-14']);
+  assert.deepEqual([d.lent, d.week1, d.week3, d.week6, d.palm], ['2027-03-15', '2027-03-15/2027-03-21', '2027-03-29/2027-04-04', '2027-04-19/2027-04-25', '2027-04-25']);
+  assert.deepEqual([d.thursday, d.friday, d.saturday, d.pascha, d.bright], ['2027-04-29', '2027-04-30', '2027-05-01', '2027-05-02', '2027-05-03/2027-05-08']);
+  assert.deepEqual([d.thomas, d.radonitsa, d.midfeast, d.otdanie, d.ascension, d.trinitysat, d.pentecost, d.allsaints, d.apostles],
+    ['2027-05-09', '2027-05-11', '2027-05-26', '2027-06-09', '2027-06-10', '2027-06-19', '2027-06-20', '2027-06-27', '2027-06-28']);
+});
+
+test('Путь к Пасхе: дни недели верны каждый год, путь сменяется после последнего дня', () => {
+  const wd = { zacchaeus: 0, publican: 0, prodigal: 0, memorial: 6, judgment: 0, forgiveness: 0, lent: 1, standing: 4, akathist: 6, lazarus: 6, palm: 0, thursday: 4, friday: 5, saturday: 6, thomas: 0, radonitsa: 2, midfeast: 3, otdanie: 3, ascension: 4, trinitysat: 6, pentecost: 0, spirit: 1, allsaints: 0, apostles: 1 };
+  for (let y = 2027; y <= 2099; y++) {
+    const p = C.getPath(site, at(`${y}-01-15T12:00:00+02:00`));
+    for (const [id, w] of Object.entries(wd)) assert.equal(new Date(C.toUTC(p.items.find((i) => i.id === id).date)).getUTCDay(), w, `${y} ${id}`);
+  }
+  assert.equal(C.getPath(site, at('2027-06-28T12:00:00+03:00')).year, 2027);
+  assert.equal(C.getPath(site, at('2027-06-29T12:00:00+03:00')).year, 2028);
+});
+
+test('Путь к Пасхе: названия и пояснения есть на всех языках', () => {
+  for (const lang of Object.keys(i18n).filter((k) => !k.startsWith('_'))) {
+    const t = i18n[lang].path;
+    for (const c of site.calendar.path) { assert.ok(t.items[c.id]?.name && t.items[c.id]?.text, `${lang} ${c.id}`); assert.ok(t.periods[c.period]); }
+    for (const now of ['2026-12-25T12:00:00+02:00', '2027-03-24T12:00:00+02:00', '2027-05-02T12:00:00+03:00', '2027-06-25T12:00:00+03:00']) {
+      const state = C.getState(site, at(now));
+      const html = C.renderCycle({ site, lang, t: i18n[lang], locale: site.languages[lang].locale, state });
+      assert.doesNotMatch(html, /\{\w+\}|undefined|NaN/, `${lang} ${now}`);
+    }
+  }
+});

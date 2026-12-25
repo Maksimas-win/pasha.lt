@@ -291,6 +291,191 @@
     "articles": {
       "title": "Читать о Пасхе",
       "lead": "Короткие тексты для тех, кто хочет понять смысл праздника и подготовиться к службе."
+    },
+    "path": {
+      "title": "Путь к Пасхе {year}",
+      "lead": "Каждая свеча — один день. Ведите огонь по пути: от первой подготовительной недели через пост к Пасхе и дальше, до Троицы.",
+      "slider": "День на пути к Пасхе",
+      "before": "До Пасхи: {n}",
+      "onDay": "Сегодня Пасха",
+      "after": "{n}-й день, считая от Пасхи",
+      "lentDay": "{n}-й день поста",
+      "prev": "Предыдущее событие",
+      "next": "Следующее событие",
+      "toToday": "Сегодня",
+      "startsIn": "Путь начнётся через {n}: {date}.",
+      "nowOn": "Сегодня на пути: {name}.",
+      "today": "сегодня",
+      "nextBadge": "ближайшее",
+      "addAll": "Все даты в календарь",
+      "note": "Даты вычислены по церковному уставу. Время служб смотрите в расписании.",
+      "periods": {
+        "prep": "Подготовка к посту",
+        "lent": "Великий пост",
+        "holy": "Страстная седмица",
+        "after": "Пасха и пятьдесят дней радости"
+      },
+      "untilPascha": "До Пасхи",
+      "lentStarts": "Начало поста",
+      "photoNote": "Наш храм: художественное изображение по приходской фотографии.",
+      "items": {
+        "zacchaeus": {
+          "name": "Неделя о Закхее",
+          "text": "Первое напоминание о близком посте: желание увидеть Христа (Лк 19:1–10)."
+        },
+        "publican": {
+          "name": "Неделя о мытаре и фарисее",
+          "text": "Урок смиренной молитвы (Лк 18:10–14). В следующую седмицу нет поста в среду и пятницу."
+        },
+        "prodigal": {
+          "name": "Неделя о блудном сыне",
+          "text": "Притча о возвращении к Отцу (Лк 15:11–32)."
+        },
+        "memorial": {
+          "name": "Вселенская родительская суббота",
+          "text": "Мясопустная суббота: Церковь молится обо всех усопших христианах."
+        },
+        "judgment": {
+          "name": "Неделя о Страшном Суде",
+          "text": "О делах милосердия (Мф 25:31–46). Последний день перед постом, когда едят мясо."
+        },
+        "cheese": {
+          "name": "Сырная седмица (Масленица)",
+          "text": "Мяса уже не едят. Рыба, яйца и молочное разрешены каждый день."
+        },
+        "forgiveness": {
+          "name": "Прощёное воскресенье",
+          "text": "Последний день перед постом. Вечером просят друг у друга прощения."
+        },
+        "lent": {
+          "name": "Начало Великого поста",
+          "text": "Чистый понедельник. С понедельника по четверг читается Великий канон прп. Андрея Критского."
+        },
+        "week1": {
+          "name": "1-я седмица",
+          "text": "Воскресенье: Торжество Православия, память о восстановлении иконопочитания в 843 году."
+        },
+        "week2": {
+          "name": "2-я седмица",
+          "text": "Суббота: поминовение усопших. Воскресенье: память свт. Григория Паламы."
+        },
+        "week3": {
+          "name": "3-я седмица",
+          "text": "Суббота: поминовение усопших. Воскресенье: Крестопоклонное, Крест износят для поклонения."
+        },
+        "week4": {
+          "name": "4-я седмица, Крестопоклонная",
+          "text": "Суббота: поминовение усопших. Воскресенье: память прп. Иоанна Лествичника."
+        },
+        "week5": {
+          "name": "5-я седмица",
+          "text": "Воскресенье: память прп. Марии Египетской."
+        },
+        "standing": {
+          "name": "Четверг Великого канона",
+          "text": "Канон читают целиком, с житием прп. Марии Египетской. Утреню обычно служат накануне вечером."
+        },
+        "akathist": {
+          "name": "Суббота Акафиста",
+          "text": "Похвала Пресвятой Богородицы."
+        },
+        "week6": {
+          "name": "6-я седмица, ваий",
+          "text": "Последняя седмица перед Страстной."
+        },
+        "lazarus": {
+          "name": "Лазарева суббота",
+          "text": "Христос воскрешает Лазаря (Ин 11:1–45)."
+        },
+        "palm": {
+          "name": "Вход Господень в Иерусалим",
+          "text": "Вербное воскресенье."
+        },
+        "holymon": {
+          "name": "Великие понедельник, вторник и среда",
+          "text": "Последние дни проповеди Христа перед Его Страданиями."
+        },
+        "thursday": {
+          "name": "Великий Четверг",
+          "text": "Тайная Вечеря. Вечером читают двенадцать Страстных Евангелий."
+        },
+        "friday": {
+          "name": "Великая Пятница",
+          "text": "Распятие и смерть Спасителя. Вынос Плащаницы."
+        },
+        "saturday": {
+          "name": "Великая Суббота",
+          "text": "Христос во гробе. В этот день освящают пасхальную пищу, а к ночи собираются в храме."
+        },
+        "pascha": {
+          "name": "Пасха. Светлое Христово Воскресение",
+          "text": "Праздник праздников и торжество торжеств."
+        },
+        "bright": {
+          "name": "Светлая седмица",
+          "text": "Всю седмицу Царские врата открыты. Поста нет."
+        },
+        "thomas": {
+          "name": "Антипасха. Неделя апостола Фомы",
+          "text": "Уверение апостола Фомы (Ин 20:19–31)."
+        },
+        "radonitsa": {
+          "name": "Радоница",
+          "text": "Пасхальное поминовение усопших."
+        },
+        "myrrh": {
+          "name": "Неделя жён-мироносиц",
+          "text": "О первых свидетельницах Воскресения (Мк 15:43–16:8)."
+        },
+        "paralytic": {
+          "name": "Неделя о расслабленном",
+          "text": "Исцеление у купальни Вифезда (Ин 5:1–15)."
+        },
+        "midfeast": {
+          "name": "Преполовение Пятидесятницы",
+          "text": "Половина пути от Пасхи до Троицы."
+        },
+        "samaritan": {
+          "name": "Неделя о самаряныне",
+          "text": "Беседа Христа у колодца Иакова (Ин 4:5–42)."
+        },
+        "blind": {
+          "name": "Неделя о слепом",
+          "text": "Исцеление слепорождённого (Ин 9:1–38)."
+        },
+        "otdanie": {
+          "name": "Отдание Пасхи",
+          "text": "Последний день пасхального приветствия."
+        },
+        "ascension": {
+          "name": "Вознесение Господне",
+          "text": "Сороковой день, считая от Пасхи."
+        },
+        "fathers": {
+          "name": "Память отцов I Вселенского Собора",
+          "text": "Собор в Никее, 325 год."
+        },
+        "trinitysat": {
+          "name": "Троицкая родительская суббота",
+          "text": "Молитва обо всех усопших накануне Троицы."
+        },
+        "pentecost": {
+          "name": "День Святой Троицы",
+          "text": "Пятидесятница: сошествие Святого Духа на апостолов."
+        },
+        "spirit": {
+          "name": "День Святого Духа",
+          "text": "Начало троицкой седмицы, когда нет поста в среду и пятницу."
+        },
+        "allsaints": {
+          "name": "Неделя всех святых",
+          "text": "Завершение пасхального круга."
+        },
+        "apostles": {
+          "name": "Начало Петрова поста",
+          "text": "Пост до дня апостолов Петра и Павла, 12 июля."
+        }
+      }
     }
   },
   "lt": {
@@ -477,6 +662,191 @@
         "otdanie": "Velykų šventės užbaigimas",
         "ascension": "Viešpaties Žengimas į dangų",
         "pentecost": "Šventosios Trejybės diena"
+      }
+    },
+    "path": {
+      "title": "Kelias į Velykas {year}",
+      "lead": "Kiekviena žvakė – viena diena. Veskite ugnį keliu: nuo pirmos pasirengimo savaitės per gavėnią į Velykas ir toliau, iki Švč. Trejybės dienos.",
+      "slider": "Diena kelyje į Velykas",
+      "before": "Iki Velykų: {n}",
+      "onDay": "Velykos",
+      "after": "{n}-oji diena, skaičiuojant nuo Velykų",
+      "lentDay": "{n}-oji gavėnios diena",
+      "prev": "Ankstesnis įvykis",
+      "next": "Kitas įvykis",
+      "toToday": "Šiandien",
+      "startsIn": "Iki kelio pradžios: {n} ({date}).",
+      "nowOn": "Šiandien kelyje: {name}.",
+      "today": "šiandien",
+      "nextBadge": "artimiausia",
+      "addAll": "Visos datos į kalendorių",
+      "note": "Datos apskaičiuotos pagal bažnytinį tipikoną. Pamaldų laiką žiūrėkite tvarkaraštyje.",
+      "periods": {
+        "prep": "Pasirengimas gavėniai",
+        "lent": "Didžioji gavėnia",
+        "holy": "Didžioji savaitė",
+        "after": "Velykos ir penkiasdešimt džiaugsmo dienų"
+      },
+      "untilPascha": "Iki Velykų",
+      "lentStarts": "Gavėnios pradžia",
+      "photoNote": "Mūsų bažnyčia: meninis vaizdas pagal parapijos nuotrauką.",
+      "items": {
+        "zacchaeus": {
+          "name": "Zachiejaus sekmadienis",
+          "text": "Pirmas priminimas apie artėjančią gavėnią: troškimas pamatyti Kristų (Lk 19, 1–10)."
+        },
+        "publican": {
+          "name": "Muitininko ir fariziejaus sekmadienis",
+          "text": "Nuolankios maldos pamoka (Lk 18, 10–14). Kitą savaitę trečiadienį ir penktadienį nepasninkaujama."
+        },
+        "prodigal": {
+          "name": "Sūnaus palaidūno sekmadienis",
+          "text": "Palyginimas apie sugrįžimą pas Tėvą (Lk 15, 11–32)."
+        },
+        "memorial": {
+          "name": "Visuotinis mirusiųjų minėjimo šeštadienis",
+          "text": "Bažnyčia meldžiasi už visus mirusius krikščionis."
+        },
+        "judgment": {
+          "name": "Paskutiniojo Teismo sekmadienis",
+          "text": "Apie gailestingumo darbus (Mt 25, 31–46). Paskutinė diena iki gavėnios, kai valgoma mėsa."
+        },
+        "cheese": {
+          "name": "Sūrio savaitė (Užgavėnių savaitė)",
+          "text": "Mėsa nebevalgoma. Žuvis, kiaušiniai ir pieno produktai leidžiami kasdien."
+        },
+        "forgiveness": {
+          "name": "Atleidimo sekmadienis",
+          "text": "Paskutinė diena prieš gavėnią. Vakare prašoma vieni kitų atleidimo."
+        },
+        "lent": {
+          "name": "Didžiosios gavėnios pradžia",
+          "text": "Švarusis pirmadienis. Nuo pirmadienio iki ketvirtadienio skaitomas šv. Andriejaus Kretiečio Didysis kanonas."
+        },
+        "week1": {
+          "name": "1-oji savaitė",
+          "text": "Sekmadienį – Stačiatikybės triumfas: 843 m. atkurto ikonų gerbimo minėjimas."
+        },
+        "week2": {
+          "name": "2-oji savaitė",
+          "text": "Šeštadienį – mirusiųjų minėjimas. Sekmadienį – šv. Grigaliaus Palamos diena."
+        },
+        "week3": {
+          "name": "3-ioji savaitė",
+          "text": "Šeštadienį – mirusiųjų minėjimas. Sekmadienį – Kryžiaus pagerbimas."
+        },
+        "week4": {
+          "name": "4-oji savaitė",
+          "text": "Šeštadienį – mirusiųjų minėjimas. Sekmadienį – šv. Jono Klimako diena."
+        },
+        "week5": {
+          "name": "5-oji savaitė",
+          "text": "Sekmadienį – šv. Marijos Egiptietės diena."
+        },
+        "standing": {
+          "name": "Didžiojo kanono ketvirtadienis",
+          "text": "Visas kanonas skaitomas kartu su šv. Marijos Egiptietės gyvenimu, paprastai išvakarių vakarą."
+        },
+        "akathist": {
+          "name": "Akatisto šeštadienis",
+          "text": "Švenčiausiosios Dievo Gimdytojos šlovinimas."
+        },
+        "week6": {
+          "name": "6-oji savaitė",
+          "text": "Paskutinė savaitė prieš Didžiąją savaitę."
+        },
+        "lazarus": {
+          "name": "Lozoriaus šeštadienis",
+          "text": "Kristus prikelia Lozorių (Jn 11, 1–45)."
+        },
+        "palm": {
+          "name": "Viešpaties įžengimas į Jeruzalę",
+          "text": "Verbų sekmadienis."
+        },
+        "holymon": {
+          "name": "Didysis pirmadienis, antradienis ir trečiadienis",
+          "text": "Paskutinės Kristaus mokymo dienos prieš Jo kančią."
+        },
+        "thursday": {
+          "name": "Didysis ketvirtadienis",
+          "text": "Paskutinė vakarienė. Vakare skaitomos dvylika Kančios evangelijų."
+        },
+        "friday": {
+          "name": "Didysis penktadienis",
+          "text": "Išganytojo nukryžiavimas ir mirtis. Drobulės išnešimas."
+        },
+        "saturday": {
+          "name": "Didysis šeštadienis",
+          "text": "Kristus kape. Šią dieną šventinami velykiniai valgiai, o nakčiai renkamasi bažnyčioje."
+        },
+        "pascha": {
+          "name": "Velykos. Kristaus Prisikėlimas",
+          "text": "Švenčių šventė ir iškilmių iškilmė."
+        },
+        "bright": {
+          "name": "Šviesioji savaitė",
+          "text": "Visą savaitę Karališkosios durys atvertos. Nepasninkaujama."
+        },
+        "thomas": {
+          "name": "Apaštalo Tomo sekmadienis",
+          "text": "Apaštalas Tomas įtiki (Jn 20, 19–31)."
+        },
+        "radonitsa": {
+          "name": "Radonica",
+          "text": "Velykinis mirusiųjų minėjimas."
+        },
+        "myrrh": {
+          "name": "Mironešių moterų sekmadienis",
+          "text": "Apie pirmąsias Prisikėlimo liudytojas (Mk 15, 43–16, 8)."
+        },
+        "paralytic": {
+          "name": "Paralyžiuotojo sekmadienis",
+          "text": "Išgydymas prie Betzatos tvenkinio (Jn 5, 1–15)."
+        },
+        "midfeast": {
+          "name": "Sekminių laikotarpio vidurys",
+          "text": "Pusiaukelė tarp Velykų ir Švč. Trejybės dienos."
+        },
+        "samaritan": {
+          "name": "Samarietės sekmadienis",
+          "text": "Kristaus pokalbis prie Jokūbo šulinio (Jn 4, 5–42)."
+        },
+        "blind": {
+          "name": "Aklojo sekmadienis",
+          "text": "Aklo gimusiojo išgydymas (Jn 9, 1–38)."
+        },
+        "otdanie": {
+          "name": "Velykų šventės užbaigimas",
+          "text": "Paskutinė velykinio pasveikinimo diena."
+        },
+        "ascension": {
+          "name": "Viešpaties Žengimas į dangų",
+          "text": "Keturiasdešimtoji diena, skaičiuojant nuo Velykų."
+        },
+        "fathers": {
+          "name": "I Visuotinio Susirinkimo tėvų sekmadienis",
+          "text": "Nikėjos Susirinkimas, 325 metai."
+        },
+        "trinitysat": {
+          "name": "Mirusiųjų minėjimo šeštadienis prieš Trejybę",
+          "text": "Malda už visus mirusiuosius Trejybės išvakarėse."
+        },
+        "pentecost": {
+          "name": "Šventosios Trejybės diena",
+          "text": "Sekminės: Šventosios Dvasios nužengimas ant apaštalų."
+        },
+        "spirit": {
+          "name": "Šventosios Dvasios diena",
+          "text": "Prasideda savaitė, kai trečiadienį ir penktadienį nepasninkaujama."
+        },
+        "allsaints": {
+          "name": "Visų šventųjų sekmadienis",
+          "text": "Velykų rato pabaiga."
+        },
+        "apostles": {
+          "name": "Apaštalų pasninko pradžia",
+          "text": "Pasninkas iki šv. apaštalų Petro ir Pauliaus dienos, liepos 12-osios."
+        }
       }
     }
   },
@@ -684,6 +1054,191 @@
         "ascension": "Ascension of the Lord",
         "pentecost": "Holy Trinity Day (Pentecost)"
       }
+    },
+    "path": {
+      "title": "The road to Pascha {year}",
+      "lead": "Each candle is one day. Carry the flame along the road: from the first week of preparation, through Lent to Pascha, and on to Pentecost.",
+      "slider": "Day on the road to Pascha",
+      "before": "Until Pascha: {n}",
+      "onDay": "Pascha",
+      "after": "Day {n}, counting from Pascha",
+      "lentDay": "Day {n} of Lent",
+      "prev": "Previous event",
+      "next": "Next event",
+      "toToday": "Today",
+      "startsIn": "The road begins in {n}, on {date}.",
+      "nowOn": "Today on the road: {name}.",
+      "today": "today",
+      "nextBadge": "next",
+      "addAll": "Add all dates to calendar",
+      "note": "Dates follow the church typikon. For service times, see the schedule.",
+      "periods": {
+        "prep": "Preparing for Lent",
+        "lent": "Great Lent",
+        "holy": "Holy Week",
+        "after": "Pascha and the fifty days of joy"
+      },
+      "untilPascha": "Until Pascha",
+      "lentStarts": "Lent begins",
+      "photoNote": "Our church: an artistic image based on a parish photograph.",
+      "items": {
+        "zacchaeus": {
+          "name": "Sunday of Zacchaeus",
+          "text": "The first sign that Lent is near: the desire to see Christ (Luke 19:1–10)."
+        },
+        "publican": {
+          "name": "Sunday of the Publican and the Pharisee",
+          "text": "A lesson in humble prayer (Luke 18:10–14). No Wednesday or Friday fast in the week that follows."
+        },
+        "prodigal": {
+          "name": "Sunday of the Prodigal Son",
+          "text": "The parable of the return to the Father (Luke 15:11–32)."
+        },
+        "memorial": {
+          "name": "Saturday of the Departed",
+          "text": "Meatfare Saturday: the Church prays for all departed Christians."
+        },
+        "judgment": {
+          "name": "Sunday of the Last Judgment",
+          "text": "On works of mercy (Matthew 25:31–46). The last day for eating meat before Lent."
+        },
+        "cheese": {
+          "name": "Cheesefare Week",
+          "text": "No more meat. Fish, eggs and dairy are allowed every day."
+        },
+        "forgiveness": {
+          "name": "Forgiveness Sunday",
+          "text": "The last day before Lent. In the evening we ask one another’s forgiveness."
+        },
+        "lent": {
+          "name": "Great Lent begins",
+          "text": "Clean Monday. The Great Canon of St Andrew of Crete is read from Monday to Thursday."
+        },
+        "week1": {
+          "name": "Week 1",
+          "text": "Sunday: the Triumph of Orthodoxy, recalling the restoration of the icons in 843."
+        },
+        "week2": {
+          "name": "Week 2",
+          "text": "Saturday: prayers for the departed. Sunday: St Gregory Palamas."
+        },
+        "week3": {
+          "name": "Week 3",
+          "text": "Saturday: prayers for the departed. Sunday: the Veneration of the Cross."
+        },
+        "week4": {
+          "name": "Week 4",
+          "text": "Saturday: prayers for the departed. Sunday: St John of the Ladder."
+        },
+        "week5": {
+          "name": "Week 5",
+          "text": "Sunday: St Mary of Egypt."
+        },
+        "standing": {
+          "name": "Thursday of the Great Canon",
+          "text": "The whole Canon is read with the Life of St Mary of Egypt, usually on the evening before."
+        },
+        "akathist": {
+          "name": "Saturday of the Akathist",
+          "text": "The Laudation of the Most Holy Theotokos."
+        },
+        "week6": {
+          "name": "Week 6, the Week of Palms",
+          "text": "The last week before Holy Week."
+        },
+        "lazarus": {
+          "name": "Lazarus Saturday",
+          "text": "Christ raises Lazarus from the dead (John 11:1–45)."
+        },
+        "palm": {
+          "name": "Entry of the Lord into Jerusalem",
+          "text": "Palm Sunday."
+        },
+        "holymon": {
+          "name": "Great Monday, Tuesday and Wednesday",
+          "text": "The last days of Christ’s teaching before His Passion."
+        },
+        "thursday": {
+          "name": "Great Thursday",
+          "text": "The Mystical Supper. In the evening the Twelve Passion Gospels are read."
+        },
+        "friday": {
+          "name": "Great Friday",
+          "text": "The Crucifixion and death of the Saviour. The Shroud is brought out."
+        },
+        "saturday": {
+          "name": "Great Saturday",
+          "text": "Christ in the tomb. Paschal food is blessed, and by night we gather in church."
+        },
+        "pascha": {
+          "name": "Pascha. The Resurrection of Christ",
+          "text": "The feast of feasts."
+        },
+        "bright": {
+          "name": "Bright Week",
+          "text": "The Royal Doors stand open all week. There is no fasting."
+        },
+        "thomas": {
+          "name": "Thomas Sunday",
+          "text": "The assurance of the Apostle Thomas (John 20:19–31)."
+        },
+        "radonitsa": {
+          "name": "Radonitsa",
+          "text": "The Paschal commemoration of the departed."
+        },
+        "myrrh": {
+          "name": "Sunday of the Myrrh-bearing Women",
+          "text": "The first witnesses of the Resurrection (Mark 15:43–16:8)."
+        },
+        "paralytic": {
+          "name": "Sunday of the Paralytic",
+          "text": "The healing at the pool of Bethesda (John 5:1–15)."
+        },
+        "midfeast": {
+          "name": "Mid-Pentecost",
+          "text": "Halfway from Pascha to Pentecost."
+        },
+        "samaritan": {
+          "name": "Sunday of the Samaritan Woman",
+          "text": "Christ’s conversation at Jacob’s well (John 4:5–42)."
+        },
+        "blind": {
+          "name": "Sunday of the Blind Man",
+          "text": "The healing of the man born blind (John 9:1–38)."
+        },
+        "otdanie": {
+          "name": "Apodosis of Pascha",
+          "text": "The last day of the Paschal greeting."
+        },
+        "ascension": {
+          "name": "Ascension of the Lord",
+          "text": "The fortieth day, counting from Pascha."
+        },
+        "fathers": {
+          "name": "Sunday of the Fathers of the First Council",
+          "text": "The Council of Nicaea, 325."
+        },
+        "trinitysat": {
+          "name": "Trinity Saturday of the Departed",
+          "text": "Prayer for all the departed on the eve of Pentecost."
+        },
+        "pentecost": {
+          "name": "Holy Trinity Day (Pentecost)",
+          "text": "The descent of the Holy Spirit upon the apostles."
+        },
+        "spirit": {
+          "name": "Day of the Holy Spirit",
+          "text": "The start of a week without the Wednesday and Friday fast."
+        },
+        "allsaints": {
+          "name": "Sunday of All Saints",
+          "text": "The Paschal cycle comes to a close."
+        },
+        "apostles": {
+          "name": "The Apostles’ Fast begins",
+          "text": "It lasts until the feast of Sts Peter and Paul on 12 July."
+        }
+      }
     }
   },
   "pl": {
@@ -870,6 +1425,191 @@
         "otdanie": "Oddanie Paschy",
         "ascension": "Wniebowstąpienie Pańskie",
         "pentecost": "Pięćdziesiątnica (Trójca Święta)"
+      }
+    },
+    "path": {
+      "title": "Droga do Paschy {year}",
+      "lead": "Każda świeca to jeden dzień. Prowadź płomień: od pierwszego tygodnia przygotowania, przez post, do Paschy i dalej, aż do Pięćdziesiątnicy.",
+      "slider": "Dzień na drodze do Paschy",
+      "before": "Do Paschy: {n}",
+      "onDay": "Pascha",
+      "after": "{n}. dzień, licząc od Paschy",
+      "lentDay": "{n}. dzień postu",
+      "prev": "Poprzednie wydarzenie",
+      "next": "Następne wydarzenie",
+      "toToday": "Dzisiaj",
+      "startsIn": "Do początku drogi: {n} ({date}).",
+      "nowOn": "Dziś na drodze: {name}.",
+      "today": "dziś",
+      "nextBadge": "najbliższe",
+      "addAll": "Wszystkie daty do kalendarza",
+      "note": "Daty obliczono według typikonu. Godziny nabożeństw podaje harmonogram.",
+      "periods": {
+        "prep": "Przygotowanie do postu",
+        "lent": "Wielki Post",
+        "holy": "Wielki Tydzień",
+        "after": "Pascha i pięćdziesiąt dni radości"
+      },
+      "untilPascha": "Do Paschy",
+      "lentStarts": "Początek postu",
+      "photoNote": "Nasza cerkiew: obraz artystyczny na podstawie fotografii parafialnej.",
+      "items": {
+        "zacchaeus": {
+          "name": "Niedziela o Zacheuszu",
+          "text": "Pierwsza zapowiedź postu: pragnienie ujrzenia Chrystusa (Łk 19, 1–10)."
+        },
+        "publican": {
+          "name": "Niedziela o celniku i faryzeuszu",
+          "text": "Lekcja pokornej modlitwy (Łk 18, 10–14). W następnym tygodniu nie ma postu w środę i piątek."
+        },
+        "prodigal": {
+          "name": "Niedziela o synu marnotrawnym",
+          "text": "Przypowieść o powrocie do Ojca (Łk 15, 11–32)."
+        },
+        "memorial": {
+          "name": "Sobota zadusznych",
+          "text": "Cerkiew modli się za wszystkich zmarłych chrześcijan."
+        },
+        "judgment": {
+          "name": "Niedziela o Sądzie Ostatecznym",
+          "text": "O uczynkach miłosierdzia (Mt 25, 31–46). Ostatni dzień przed postem, kiedy spożywa się mięso."
+        },
+        "cheese": {
+          "name": "Tydzień seropustny",
+          "text": "Nie spożywa się już mięsa. Ryby, jaja i nabiał są dozwolone codziennie."
+        },
+        "forgiveness": {
+          "name": "Niedziela Przebaczenia Win",
+          "text": "Ostatni dzień przed postem. Wieczorem prosimy się nawzajem o przebaczenie."
+        },
+        "lent": {
+          "name": "Początek Wielkiego Postu",
+          "text": "Czysty Poniedziałek. Od poniedziałku do czwartku czytany jest Wielki Kanon św. Andrzeja z Krety."
+        },
+        "week1": {
+          "name": "1. tydzień",
+          "text": "Niedziela: Triumf Ortodoksji, pamiątka przywrócenia kultu ikon w 843 roku."
+        },
+        "week2": {
+          "name": "2. tydzień",
+          "text": "Sobota: modlitwa za zmarłych. Niedziela: św. Grzegorza Palamasa."
+        },
+        "week3": {
+          "name": "3. tydzień",
+          "text": "Sobota: modlitwa za zmarłych. Niedziela: Adoracja Krzyża."
+        },
+        "week4": {
+          "name": "4. tydzień",
+          "text": "Sobota: modlitwa za zmarłych. Niedziela: św. Jana Klimaka."
+        },
+        "week5": {
+          "name": "5. tydzień",
+          "text": "Niedziela: św. Marii Egipcjanki."
+        },
+        "standing": {
+          "name": "Czwartek Wielkiego Kanonu",
+          "text": "Cały Kanon czytany jest z żywotem św. Marii Egipcjanki, zwykle poprzedniego dnia wieczorem."
+        },
+        "akathist": {
+          "name": "Sobota Akatystu",
+          "text": "Pochwała Najświętszej Bogurodzicy."
+        },
+        "week6": {
+          "name": "6. tydzień, palmowy",
+          "text": "Ostatni tydzień przed Wielkim Tygodniem."
+        },
+        "lazarus": {
+          "name": "Sobota Łazarza",
+          "text": "Chrystus wskrzesza Łazarza (J 11, 1–45)."
+        },
+        "palm": {
+          "name": "Wjazd Pański do Jerozolimy",
+          "text": "Niedziela Palmowa."
+        },
+        "holymon": {
+          "name": "Wielki Poniedziałek, Wtorek i Środa",
+          "text": "Ostatnie dni nauczania Chrystusa przed Jego Męką."
+        },
+        "thursday": {
+          "name": "Wielki Czwartek",
+          "text": "Mistyczna Wieczerza. Wieczorem czyta się dwanaście Ewangelii o Męce Pańskiej."
+        },
+        "friday": {
+          "name": "Wielki Piątek",
+          "text": "Ukrzyżowanie i śmierć Zbawiciela. Wyniesienie Płaszczanicy."
+        },
+        "saturday": {
+          "name": "Wielka Sobota",
+          "text": "Chrystus w grobie. Tego dnia święci się pokarmy, a na noc wierni gromadzą się w cerkwi."
+        },
+        "pascha": {
+          "name": "Pascha. Zmartwychwstanie Chrystusa",
+          "text": "Święto świąt."
+        },
+        "bright": {
+          "name": "Jasny Tydzień",
+          "text": "Przez cały tydzień Królewskie Wrota są otwarte. Nie ma postu."
+        },
+        "thomas": {
+          "name": "Niedziela św. Tomasza",
+          "text": "Apostoł Tomasz uwierzył (J 20, 19–31)."
+        },
+        "radonitsa": {
+          "name": "Radonica",
+          "text": "Paschalne wspomnienie zmarłych."
+        },
+        "myrrh": {
+          "name": "Niedziela Niewiast Niosących Wonności",
+          "text": "O pierwszych świadkach Zmartwychwstania (Mk 15, 43–16, 8)."
+        },
+        "paralytic": {
+          "name": "Niedziela o paralityku",
+          "text": "Uzdrowienie przy sadzawce Betesda (J 5, 1–15)."
+        },
+        "midfeast": {
+          "name": "Połowienie Pięćdziesiątnicy",
+          "text": "Połowa drogi od Paschy do Pięćdziesiątnicy."
+        },
+        "samaritan": {
+          "name": "Niedziela o Samarytance",
+          "text": "Rozmowa Chrystusa przy studni Jakuba (J 4, 5–42)."
+        },
+        "blind": {
+          "name": "Niedziela o ślepym",
+          "text": "Uzdrowienie niewidomego od urodzenia (J 9, 1–38)."
+        },
+        "otdanie": {
+          "name": "Oddanie Paschy",
+          "text": "Ostatni dzień paschalnego pozdrowienia."
+        },
+        "ascension": {
+          "name": "Wniebowstąpienie Pańskie",
+          "text": "Czterdziesty dzień, licząc od Paschy."
+        },
+        "fathers": {
+          "name": "Niedziela Ojców I Soboru Powszechnego",
+          "text": "Sobór w Nicei, 325 rok."
+        },
+        "trinitysat": {
+          "name": "Troicka sobota zadusznych",
+          "text": "Modlitwa za wszystkich zmarłych w wigilię Pięćdziesiątnicy."
+        },
+        "pentecost": {
+          "name": "Pięćdziesiątnica (Trójca Święta)",
+          "text": "Zesłanie Świętego Ducha na apostołów."
+        },
+        "spirit": {
+          "name": "Dzień Świętego Ducha",
+          "text": "Początek tygodnia bez postu w środę i piątek."
+        },
+        "allsaints": {
+          "name": "Niedziela Wszystkich Świętych",
+          "text": "Zakończenie kręgu paschalnego."
+        },
+        "apostles": {
+          "name": "Początek Postu Apostolskiego",
+          "text": "Trwa do święta apostołów Piotra i Pawła, 12 lipca."
+        }
       }
     }
   },
@@ -1058,6 +1798,191 @@
         "ascension": "Вознесіння Господнє",
         "pentecost": "Трійця (П’ятидесятниця)"
       }
+    },
+    "path": {
+      "title": "Шлях до Великодня {year}",
+      "lead": "Кожна свічка — один день. Ведіть вогонь шляхом: від першої підготовчої неділі через піст до Великодня і далі, до Трійці.",
+      "slider": "День на шляху до Великодня",
+      "before": "До Великодня: {n}",
+      "onDay": "Великдень",
+      "after": "{n}-й день, рахуючи від Великодня",
+      "lentDay": "{n}-й день посту",
+      "prev": "Попередня подія",
+      "next": "Наступна подія",
+      "toToday": "Сьогодні",
+      "startsIn": "Шлях почнеться через {n}: {date}.",
+      "nowOn": "Сьогодні на шляху: {name}.",
+      "today": "сьогодні",
+      "nextBadge": "найближче",
+      "addAll": "Усі дати в календар",
+      "note": "Дати обчислено за церковним уставом. Час служб дивіться в розкладі.",
+      "periods": {
+        "prep": "Підготовка до посту",
+        "lent": "Великий піст",
+        "holy": "Страсна седмиця",
+        "after": "Великдень і п’ятдесят днів радості"
+      },
+      "untilPascha": "До Великодня",
+      "lentStarts": "Початок посту",
+      "photoNote": "Наш храм: художнє зображення за парафіяльною світлиною.",
+      "items": {
+        "zacchaeus": {
+          "name": "Неділя про Закхея",
+          "text": "Перше нагадування про близький піст: бажання побачити Христа (Лк 19:1–10)."
+        },
+        "publican": {
+          "name": "Неділя про митаря і фарисея",
+          "text": "Урок смиренної молитви (Лк 18:10–14). Наступного тижня немає посту в середу та п’ятницю."
+        },
+        "prodigal": {
+          "name": "Неділя про блудного сина",
+          "text": "Притча про повернення до Отця (Лк 15:11–32)."
+        },
+        "memorial": {
+          "name": "Вселенська батьківська субота",
+          "text": "М’ясопусна субота: Церква молиться за всіх спочилих християн."
+        },
+        "judgment": {
+          "name": "Неділя про Страшний Суд",
+          "text": "Про діла милосердя (Мф 25:31–46). Останній день перед постом, коли їдять м’ясо."
+        },
+        "cheese": {
+          "name": "Сирна седмиця (Масниця)",
+          "text": "М’яса вже не їдять. Риба, яйця й молочне дозволені щодня."
+        },
+        "forgiveness": {
+          "name": "Прощена неділя",
+          "text": "Останній день перед постом. Увечері просять одне в одного прощення."
+        },
+        "lent": {
+          "name": "Початок Великого посту",
+          "text": "Чистий понеділок. Від понеділка до четверга читають Великий канон прп. Андрія Критського."
+        },
+        "week1": {
+          "name": "1-ша седмиця",
+          "text": "Неділя: Торжество Православ’я, пам’ять про відновлення іконошанування 843 року."
+        },
+        "week2": {
+          "name": "2-га седмиця",
+          "text": "Субота: поминання спочилих. Неділя: пам’ять свт. Григорія Палами."
+        },
+        "week3": {
+          "name": "3-тя седмиця",
+          "text": "Субота: поминання спочилих. Неділя: Хрестопоклонна, Хрест виносять для поклоніння."
+        },
+        "week4": {
+          "name": "4-та седмиця, Хрестопоклонна",
+          "text": "Субота: поминання спочилих. Неділя: пам’ять прп. Іоана Ліствичника."
+        },
+        "week5": {
+          "name": "5-та седмиця",
+          "text": "Неділя: пам’ять прп. Марії Єгипетської."
+        },
+        "standing": {
+          "name": "Четвер Великого канону",
+          "text": "Канон читають повністю, з житієм прп. Марії Єгипетської, зазвичай напередодні ввечері."
+        },
+        "akathist": {
+          "name": "Субота Акафіста",
+          "text": "Похвала Пресвятої Богородиці."
+        },
+        "week6": {
+          "name": "6-та седмиця, вай",
+          "text": "Остання седмиця перед Страсною."
+        },
+        "lazarus": {
+          "name": "Лазарева субота",
+          "text": "Христос воскрешає Лазаря (Ін 11:1–45)."
+        },
+        "palm": {
+          "name": "Вхід Господній у Єрусалим",
+          "text": "Вербна неділя."
+        },
+        "holymon": {
+          "name": "Великі понеділок, вівторок і середа",
+          "text": "Останні дні проповіді Христа перед Його Стражданнями."
+        },
+        "thursday": {
+          "name": "Великий Четвер",
+          "text": "Тайна Вечеря. Увечері читають дванадцять Страсних Євангелій."
+        },
+        "friday": {
+          "name": "Велика П’ятниця",
+          "text": "Розп’яття і смерть Спасителя. Винесення Плащаниці."
+        },
+        "saturday": {
+          "name": "Велика Субота",
+          "text": "Христос у гробі. Цього дня освячують пасхальну їжу, а на ніч збираються у храмі."
+        },
+        "pascha": {
+          "name": "Великдень. Світле Христове Воскресіння",
+          "text": "Свято свят і торжество торжеств."
+        },
+        "bright": {
+          "name": "Світла седмиця",
+          "text": "Усю седмицю Царські врата відчинені. Посту немає."
+        },
+        "thomas": {
+          "name": "Антипасха. Неділя апостола Фоми",
+          "text": "Увірування апостола Фоми (Ін 20:19–31)."
+        },
+        "radonitsa": {
+          "name": "Радониця",
+          "text": "Пасхальне поминання спочилих."
+        },
+        "myrrh": {
+          "name": "Неділя жінок-мироносиць",
+          "text": "Про перших свідків Воскресіння (Мк 15:43–16:8)."
+        },
+        "paralytic": {
+          "name": "Неділя про розслабленого",
+          "text": "Зцілення біля купелі Вифезда (Ін 5:1–15)."
+        },
+        "midfeast": {
+          "name": "Преполовення П’ятидесятниці",
+          "text": "Половина шляху від Великодня до Трійці."
+        },
+        "samaritan": {
+          "name": "Неділя про самарянку",
+          "text": "Бесіда Христа біля колодязя Якова (Ін 4:5–42)."
+        },
+        "blind": {
+          "name": "Неділя про сліпого",
+          "text": "Зцілення сліпонародженого (Ін 9:1–38)."
+        },
+        "otdanie": {
+          "name": "Віддання Пасхи",
+          "text": "Останній день пасхального привітання."
+        },
+        "ascension": {
+          "name": "Вознесіння Господнє",
+          "text": "Сороковий день, рахуючи від Великодня."
+        },
+        "fathers": {
+          "name": "Неділя отців I Вселенського Собору",
+          "text": "Собор у Нікеї, 325 рік."
+        },
+        "trinitysat": {
+          "name": "Троїцька батьківська субота",
+          "text": "Молитва за всіх спочилих напередодні Трійці."
+        },
+        "pentecost": {
+          "name": "Трійця (П’ятидесятниця)",
+          "text": "Зіслання Святого Духа на апостолів."
+        },
+        "spirit": {
+          "name": "День Святого Духа",
+          "text": "Початок седмиці без посту в середу та п’ятницю."
+        },
+        "allsaints": {
+          "name": "Неділя всіх святих",
+          "text": "Завершення пасхального кола."
+        },
+        "apostles": {
+          "name": "Початок Петрового посту",
+          "text": "Піст до дня апостолів Петра і Павла, 12 липня."
+        }
+      }
     }
   },
   "de": {
@@ -1244,6 +2169,191 @@
         "otdanie": "Apodosis des Osterfestes",
         "ascension": "Christi Himmelfahrt",
         "pentecost": "Pfingsten (Dreifaltigkeitsfest)"
+      }
+    },
+    "path": {
+      "title": "Der Weg nach Ostern {year}",
+      "lead": "Jede Kerze ist ein Tag. Führen Sie die Flamme den Weg entlang: von der ersten Vorbereitungswoche durch die Fastenzeit bis Ostern und weiter bis Pfingsten.",
+      "slider": "Tag auf dem Weg nach Ostern",
+      "before": "Bis Ostern: {n}",
+      "onDay": "Ostern",
+      "after": "{n}. Tag, von Ostern an gezählt",
+      "lentDay": "{n}. Fastentag",
+      "prev": "Voriges Ereignis",
+      "next": "Nächstes Ereignis",
+      "toToday": "Heute",
+      "startsIn": "Bis zum Beginn des Weges: {n} ({date}).",
+      "nowOn": "Heute auf dem Weg: {name}.",
+      "today": "heute",
+      "nextBadge": "als Nächstes",
+      "addAll": "Alle Termine in den Kalender",
+      "note": "Die Daten folgen dem kirchlichen Typikon. Gottesdienstzeiten stehen im Zeitplan.",
+      "periods": {
+        "prep": "Vorbereitung auf die Fastenzeit",
+        "lent": "Große Fastenzeit",
+        "holy": "Karwoche",
+        "after": "Ostern und fünfzig Tage der Freude"
+      },
+      "untilPascha": "Bis Ostern",
+      "lentStarts": "Beginn der Fastenzeit",
+      "photoNote": "Unsere Kirche: künstlerische Darstellung nach einem Foto der Gemeinde.",
+      "items": {
+        "zacchaeus": {
+          "name": "Sonntag des Zachäus",
+          "text": "Erster Hinweis auf die nahende Fastenzeit: der Wunsch, Christus zu sehen (Lk 19,1–10)."
+        },
+        "publican": {
+          "name": "Sonntag des Zöllners und des Pharisäers",
+          "text": "Eine Lehre über demütiges Gebet (Lk 18,10–14). In der folgenden Woche wird mittwochs und freitags nicht gefastet."
+        },
+        "prodigal": {
+          "name": "Sonntag des verlorenen Sohnes",
+          "text": "Das Gleichnis von der Heimkehr zum Vater (Lk 15,11–32)."
+        },
+        "memorial": {
+          "name": "Samstag der Entschlafenen",
+          "text": "Die Kirche betet für alle entschlafenen Christen."
+        },
+        "judgment": {
+          "name": "Sonntag des Jüngsten Gerichts",
+          "text": "Über die Werke der Barmherzigkeit (Mt 25,31–46). Der letzte Tag vor der Fastenzeit, an dem Fleisch gegessen wird."
+        },
+        "cheese": {
+          "name": "Butterwoche",
+          "text": "Kein Fleisch mehr. Fisch, Eier und Milchprodukte sind täglich erlaubt."
+        },
+        "forgiveness": {
+          "name": "Sonntag der Vergebung",
+          "text": "Der letzte Tag vor der Fastenzeit. Am Abend bitten wir einander um Vergebung."
+        },
+        "lent": {
+          "name": "Beginn der Großen Fastenzeit",
+          "text": "Reiner Montag. Von Montag bis Donnerstag wird der Große Kanon des hl. Andreas von Kreta gelesen."
+        },
+        "week1": {
+          "name": "1. Woche",
+          "text": "Sonntag: Triumph der Orthodoxie, Gedenken an die Wiederherstellung der Ikonenverehrung im Jahr 843."
+        },
+        "week2": {
+          "name": "2. Woche",
+          "text": "Samstag: Gedenken der Entschlafenen. Sonntag: hl. Gregor Palamas."
+        },
+        "week3": {
+          "name": "3. Woche",
+          "text": "Samstag: Gedenken der Entschlafenen. Sonntag: Verehrung des Kreuzes."
+        },
+        "week4": {
+          "name": "4. Woche",
+          "text": "Samstag: Gedenken der Entschlafenen. Sonntag: hl. Johannes Klimakos."
+        },
+        "week5": {
+          "name": "5. Woche",
+          "text": "Sonntag: hl. Maria von Ägypten."
+        },
+        "standing": {
+          "name": "Donnerstag des Großen Kanons",
+          "text": "Der ganze Kanon wird mit der Vita der hl. Maria von Ägypten gelesen, meist am Vorabend."
+        },
+        "akathist": {
+          "name": "Akathistos-Samstag",
+          "text": "Lobpreis der Allheiligen Gottesgebärerin."
+        },
+        "week6": {
+          "name": "6. Woche, Palmwoche",
+          "text": "Die letzte Woche vor der Karwoche."
+        },
+        "lazarus": {
+          "name": "Lazarus-Samstag",
+          "text": "Christus erweckt Lazarus (Joh 11,1–45)."
+        },
+        "palm": {
+          "name": "Einzug des Herrn in Jerusalem",
+          "text": "Palmsonntag."
+        },
+        "holymon": {
+          "name": "Großer Montag, Dienstag und Mittwoch",
+          "text": "Die letzten Tage der Verkündigung Christi vor Seinem Leiden."
+        },
+        "thursday": {
+          "name": "Großer Donnerstag",
+          "text": "Das Mystische Mahl. Am Abend werden die zwölf Passionsevangelien gelesen."
+        },
+        "friday": {
+          "name": "Großer Freitag",
+          "text": "Kreuzigung und Tod des Erlösers. Das Grabtuch wird herausgetragen."
+        },
+        "saturday": {
+          "name": "Großer Samstag",
+          "text": "Christus im Grab. Die Osterspeisen werden gesegnet, und zur Nacht versammeln wir uns in der Kirche."
+        },
+        "pascha": {
+          "name": "Ostern. Die Auferstehung Christi",
+          "text": "Das Fest der Feste."
+        },
+        "bright": {
+          "name": "Lichte Woche",
+          "text": "Die Königliche Pforte steht die ganze Woche offen. Es wird nicht gefastet."
+        },
+        "thomas": {
+          "name": "Thomassonntag",
+          "text": "Der Apostel Thomas kommt zum Glauben (Joh 20,19–31)."
+        },
+        "radonitsa": {
+          "name": "Radoniza",
+          "text": "Österliches Gedenken der Entschlafenen."
+        },
+        "myrrh": {
+          "name": "Sonntag der Myrrhenträgerinnen",
+          "text": "Die ersten Zeuginnen der Auferstehung (Mk 15,43–16,8)."
+        },
+        "paralytic": {
+          "name": "Sonntag des Gelähmten",
+          "text": "Die Heilung am Teich Betesda (Joh 5,1–15)."
+        },
+        "midfeast": {
+          "name": "Mittpfingsten",
+          "text": "Die Hälfte des Weges von Ostern bis Pfingsten."
+        },
+        "samaritan": {
+          "name": "Sonntag der Samariterin",
+          "text": "Das Gespräch Christi am Jakobsbrunnen (Joh 4,5–42)."
+        },
+        "blind": {
+          "name": "Sonntag des Blindgeborenen",
+          "text": "Die Heilung des Blindgeborenen (Joh 9,1–38)."
+        },
+        "otdanie": {
+          "name": "Apodosis des Osterfestes",
+          "text": "Der letzte Tag des Ostergrußes."
+        },
+        "ascension": {
+          "name": "Christi Himmelfahrt",
+          "text": "Der vierzigste Tag, von Ostern an gezählt."
+        },
+        "fathers": {
+          "name": "Sonntag der Väter des Ersten Konzils",
+          "text": "Das Konzil von Nizäa, 325."
+        },
+        "trinitysat": {
+          "name": "Totengedenken am Samstag vor Pfingsten",
+          "text": "Gebet für alle Entschlafenen am Vorabend von Pfingsten."
+        },
+        "pentecost": {
+          "name": "Pfingsten (Dreifaltigkeitsfest)",
+          "text": "Die Herabkunft des Heiligen Geistes auf die Apostel."
+        },
+        "spirit": {
+          "name": "Tag des Heiligen Geistes",
+          "text": "Beginn einer Woche ohne Mittwochs- und Freitagsfasten."
+        },
+        "allsaints": {
+          "name": "Sonntag aller Heiligen",
+          "text": "Der österliche Festkreis schließt."
+        },
+        "apostles": {
+          "name": "Beginn des Apostelfastens",
+          "text": "Es dauert bis zum Fest der Apostel Petrus und Paulus am 12. Juli."
+        }
       }
     }
   }

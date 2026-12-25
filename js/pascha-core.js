@@ -306,10 +306,10 @@
         '<p class="hero__reply">' + esc(t.greetingReply) + '</p>' +
         '<p class="hero__lead">' + esc(fmt(t.paschalLine, { date: dateLong(s.otdanie, L) })) + '</p>' +
         ctas(ctx.meaningHref || ctx.scheduleHref, ctx.meaningHref ? t.ctaMeaning : t.ctaSchedule);
-      panel = '<p class="panel__label">' + esc(t.panelPaschal) + '</p>' +
+      panel = '<div class="panel__cell panel__cell--date"><p class="panel__label">' + esc(t.panelPaschal) + '</p>' +
         '<p class="panel__date"><span class="panel__day">' + esc(fmt(t.panelUntil, { date: om.day })) + '</span> <span class="panel__month">' + esc(om.month) + '</span></p>' +
         '<p class="panel__sub">' + esc(t.panelOtdanie + ', ' + weekday(s.otdanie, L)) + '</p>' +
-        (s.serviceInProgress ? '<p class="panel__status panel__status--live">' + esc(t.inProgress) + '</p>' : '');
+        (s.serviceInProgress ? '<p class="panel__status panel__status--live">' + esc(t.inProgress) + '</p>' : '') + '</div>';
     } else {
       text = '<p class="hero__kicker">' + esc(fmt(t.kicker, { year: s.year })) + '</p>' +
         '<h1 class="hero__title" id="hero-title">' + t.feastTitle + '</h1>' +
@@ -321,13 +321,16 @@
         : '<p class="panel__status"><strong>' + esc(t.pendingLabel) + '</strong> ' + esc(t.pendingLine) + '.</p>';
       var same = iso(s.western) === iso(s.pascha);
       var western = same ? fmt(t.westernSame, { year: s.year }) : fmt(t.westernDiff, { date: dateLong(s.western, L) });
-      panel = '<p class="panel__label">' + esc(s.mode === 'A' ? t.panelThis : t.panelNext) + '</p>' +
+      var tp = ctx.t.path, left = Math.round((toUTC(s.pascha) - toUTC(localDate(s.nowMs, ctx.site.timezone))) / DAY);
+      panel = '<div class="panel__cell panel__cell--date"><p class="panel__label">' + esc(s.mode === 'A' ? t.panelThis : t.panelNext) + '</p>' +
         '<p class="panel__date"><time datetime="' + iso(s.pascha) + '"><span class="panel__day">' + esc(dm.day) + '</span> <span class="panel__month">' + esc(dm.month) + '</span></time></p>' +
-        '<p class="panel__sub">' + esc(cap(weekday(s.pascha, L)) + ', ' + s.year) + '</p>' +
-        (s.mode === 'A' && s.countdown ? '<div class="panel__countdown">' + countdownInner(ctx, false) + '</div>' : '') +
-        status +
-        '<details class="panel__more"><summary>' + esc(western) + '</summary><p>' + esc(t.julianNote) + '</p></details>' +
-        '<div class="panel__actions">' + icsButton(ctx) + '</div>';
+        '<p class="panel__sub">' + esc(cap(weekday(s.pascha, L)) + ', ' + s.year) + '</p></div>' +
+        (s.mode === 'A' && s.countdown ? '<div class="panel__cell panel__countdown">' + countdownInner(ctx, false) + '</div>'
+          : '<div class="panel__cell panel__cell--left"><p class="panel__label">' + esc(tp.untilPascha) + '</p><p class="panel__big">' + esc(days(left, L)) + '</p>' +
+            '<p class="panel__sub">' + esc(tp.lentStarts) + ': <a href="#way">' + esc(dayMonthText(addDays(s.pascha, -48), L)) + '</a></p></div>') +
+        '<div class="panel__cell">' + status +
+        '<details class="panel__more"><summary>' + esc(western) + '</summary><p>' + esc(t.julianNote) + '</p></details></div>' +
+        '<div class="panel__cell panel__actions">' + icsButton(ctx) + '</div>';
     }
     return wrap('hero', s, '<div class="hero__text">' + text + '</div><aside class="hero__panel" aria-label="' + esc(t.panelAria) + '">' + panel + '</aside>', 'div', 'class="hero__grid"');
   }
@@ -369,20 +372,78 @@
     return { year: y, items: items };
   }
 
+  /** «33 дня», "33 days" — склонение берётся из Intl. */
+  function days(n, locale) { return new Intl.NumberFormat(locale, { style: 'unit', unit: 'day', unitDisplay: 'long' }).format(n); }
+  function dayMonthText(o, locale) { return fmtDate(o, locale, { day: 'numeric', month: 'long' }); }
+  function dayRange(a, b, locale) {
+    var f = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', day: 'numeric', month: 'long' });
+    return f.formatRange ? f.formatRange(new Date(toUTC(a)), new Date(toUTC(b))) : f.format(new Date(toUTC(a))) + ' – ' + f.format(new Date(toUTC(b)));
+  }
+
+  /** Весь путь: подготовка, пост, Страстная, Пятидесятница. После последнего дня — следующий год. */
+  function getPath(site, nowMs) {
+    var cal = site.calendar, list = cal.path || [];
+    if (!list.length) return null;
+    var today = localDate(nowMs, site.timezone), y = today.y;
+    var first = list.reduce(function (m, c) { return Math.min(m, c.offset); }, 0);
+    var last = list.reduce(function (m, c) { return Math.max(m, c.to || c.offset); }, 0);
+    var p = orthodoxPascha(y, cal.paschaOverrides);
+    if (p && toUTC(today) > toUTC(addDays(p, last))) { y += 1; p = orthodoxPascha(y, cal.paschaOverrides); }
+    if (!p || y < cal.supportedYears.from || y > cal.supportedYears.to) return null;
+    var now = Math.round((toUTC(today) - toUTC(p)) / DAY), nextFound = false;
+    var items = list.map(function (c) {
+      var end = c.to || c.offset;
+      var st = end < now ? 'past' : c.offset <= now ? 'today' : 'future';
+      if (st === 'future' && !nextFound) { st = 'next'; nextFound = true; }
+      return { id: c.id, offset: c.offset, end: end, period: c.period, key: !!c.key, status: st, date: addDays(p, c.offset), endDate: addDays(p, end) };
+    });
+    return { year: y, pascha: p, first: first, last: last, now: now, items: items };
+  }
+  /** Событие для дня пути: сначала однодневное, затем седмица, затем предыдущее. */
+  function pathItemAt(path, offset) {
+    var one = null, range = null, prev = null;
+    path.items.forEach(function (i) {
+      if (i.offset === offset && i.end === offset) one = one && one.key ? one : i;
+      else if (i.offset <= offset && offset <= i.end) range = i;
+      if (i.offset <= offset) prev = i;
+    });
+    return { item: one || range || null, prev: prev };
+  }
+
   function renderCycle(ctx) {
-    var s = ctx.state, t = ctx.t.cycle, L = ctx.locale;
-    var cy = getCycle(ctx.site, s.nowMs);
-    if (!cy || !t) return wrap('cycle', s, '');
-    var li = cy.items.map(function (it) {
-      var dm = dayMonth(it.date, L);
-      var badge = it.status === 'today' ? t.today : it.status === 'next' ? t.next : '';
-      return '<li class="cycle__item is-' + it.status + (it.id === 'pascha' ? ' is-pascha' : '') + '"' + (it.status === 'today' ? ' aria-current="date"' : '') + '>' +
-        '<time class="cycle__date" datetime="' + iso(it.date) + '"><span class="cycle__day">' + esc(dm.day) + '</span><span class="cycle__month">' + esc(dm.month) + '</span></time>' +
-        '<span class="cycle__name">' + esc(t.feasts[it.id] || it.id) + '</span>' +
-        (badge ? '<span class="cycle__badge">' + esc(badge) + '</span>' : '') + '</li>';
+    var s = ctx.state, t = ctx.t.path, L = ctx.locale;
+    var path = getPath(ctx.site, s.nowMs);
+    if (!path || !t) return wrap('cycle', s, '');
+    var status = '';
+    if (path.now < path.first) status = fmt(t.startsIn, { n: days(path.first - path.now, L), date: dayMonthText(addDays(path.pascha, path.first), L) });
+    else { var cur = pathItemAt(path, path.now).item; if (cur) status = fmt(t.nowOn, { name: t.items[cur.id].name }); }
+    var chapters = ['prep', 'lent', 'holy', 'after'].map(function (period) {
+      var list = path.items.filter(function (i) { return i.period === period; });
+      var from = list[0].date, to = list.reduce(function (m, i) { return toUTC(i.endDate) > toUTC(m) ? i.endDate : m; }, from);
+      if (period === 'after') to = addDays(path.pascha, 56);
+      if (period === 'lent') to = addDays(path.pascha, -7);
+      var active = list.some(function (i) { return i.status === 'today' || i.status === 'next'; });
+      return '<details class="chapter chapter--' + period + '" open' + (active ? ' data-active' : '') + '><summary class="chapter__head"><h3 class="chapter__title">' + esc(t.periods[period]) + '</h3>' +
+        '<span class="chapter__range">' + esc(dayRange(from, to, L)) + '</span></summary><ol class="chapter__list">' +
+        list.map(function (i) {
+          var it = t.items[i.id], one = i.offset === i.end;
+          var badge = i.status === 'today' ? t.today : i.status === 'next' ? t.nextBadge : '';
+          return '<li class="stop is-' + i.status + (i.key ? ' stop--key' : '') + (i.id === 'pascha' ? ' stop--pascha' : '') + '" data-offset="' + i.offset + '" data-id="' + i.id + '"' + (i.status === 'today' ? ' aria-current="date"' : '') + '>' +
+            '<time class="stop__date" datetime="' + iso(i.date) + '">' + esc(one ? dayMonthText(i.date, L) : dayRange(i.date, i.endDate, L)) + (one ? '<span class="stop__wd">' + esc(weekday(i.date, L)) + '</span>' : '') + '</time>' +
+            '<div class="stop__body"><p class="stop__name">' + esc(it.name) + (badge ? ' <span class="stop__badge">' + esc(badge) + '</span>' : '') + '</p><p class="stop__text">' + esc(it.text) + '</p></div></li>';
+        }).join('') + '</ol></details>';
     }).join('');
-    return wrap('cycle', s, '<div class="container"><div class="section-head"><h2 class="section-title" id="cycle-heading">' + esc(fmt(t.title, { year: cy.year })) + '</h2>' +
-      '<p class="section-lead">' + esc(t.lead) + '</p></div><ol class="cycle__track">' + li + '</ol></div>', 'section', 'class="section cycle" aria-labelledby="cycle-heading"');
+    return wrap('cycle', s, '<div class="container"><div class="section-head way__intro"><h2 class="section-title" id="way-heading">' + esc(fmt(t.title, { year: path.year })) + '</h2>' +
+      '<p class="section-lead">' + esc(t.lead) + '</p></div></div>' +
+      '<div class="way__dial" data-way hidden><canvas class="way__canvas" aria-hidden="true"></canvas>' +
+      '<input class="way__range" type="range" min="' + path.first + '" max="' + path.last + '" step="1" value="0" aria-label="' + esc(t.slider) + '">' +
+      '<div class="container way__readout"><button type="button" class="way__btn" data-way-step="-1" aria-label="' + esc(t.prev) + '"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<div class="way__card" data-way-card></div>' +
+      '<button type="button" class="way__btn" data-way-step="1" aria-label="' + esc(t.next) + '"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>' +
+      '<div class="container">' + (status ? '<p class="way__status">' + esc(status) + '</p>' : '') +
+      '<div class="chapters">' + chapters + '</div>' +
+      '<div class="way__foot"><p>' + esc(t.note) + '</p><button type="button" class="btn btn--outline" data-ics-path hidden>' + esc(t.addAll) + '</button></div></div>',
+      'section', 'class="section way" id="way" aria-labelledby="way-heading"');
   }
 
   function scheduleDays(ctx) {
@@ -493,6 +554,7 @@
     esc: esc, fmt: fmt, dateLong: dateLong, dateWeekday: dateWeekday, dateWeekdayYear: dateWeekdayYear, cap: cap,
     renderHero: renderHero, renderAnnounce: renderAnnounce, renderCountdown: renderCountdown,
     renderSchedule: renderSchedule, renderBlessing: renderBlessing, renderRoute: renderRoute,
-    renderCycle: renderCycle, getCycle: getCycle, dayMonth: dayMonth
+    renderCycle: renderCycle, getCycle: getCycle, getPath: getPath, pathItemAt: pathItemAt, dayMonth: dayMonth,
+    days: days, dayMonthText: dayMonthText, dayRange: dayRange, weekday: weekday
   };
 });

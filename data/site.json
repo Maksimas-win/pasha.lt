@@ -40,6 +40,222 @@
         "id": "pentecost",
         "offset": 49
       }
+    ],
+    "path": [
+      {
+        "id": "zacchaeus",
+        "offset": -77,
+        "period": "prep"
+      },
+      {
+        "id": "publican",
+        "offset": -70,
+        "period": "prep"
+      },
+      {
+        "id": "prodigal",
+        "offset": -63,
+        "period": "prep"
+      },
+      {
+        "id": "memorial",
+        "offset": -57,
+        "period": "prep"
+      },
+      {
+        "id": "judgment",
+        "offset": -56,
+        "period": "prep"
+      },
+      {
+        "id": "cheese",
+        "offset": -55,
+        "to": -49,
+        "period": "prep"
+      },
+      {
+        "id": "forgiveness",
+        "offset": -49,
+        "period": "prep",
+        "key": true
+      },
+      {
+        "id": "lent",
+        "offset": -48,
+        "period": "lent",
+        "key": true
+      },
+      {
+        "id": "week1",
+        "offset": -48,
+        "to": -42,
+        "period": "lent"
+      },
+      {
+        "id": "week2",
+        "offset": -41,
+        "to": -35,
+        "period": "lent"
+      },
+      {
+        "id": "week3",
+        "offset": -34,
+        "to": -28,
+        "period": "lent"
+      },
+      {
+        "id": "week4",
+        "offset": -27,
+        "to": -21,
+        "period": "lent"
+      },
+      {
+        "id": "week5",
+        "offset": -20,
+        "to": -14,
+        "period": "lent"
+      },
+      {
+        "id": "standing",
+        "offset": -17,
+        "period": "lent"
+      },
+      {
+        "id": "akathist",
+        "offset": -15,
+        "period": "lent"
+      },
+      {
+        "id": "week6",
+        "offset": -13,
+        "to": -7,
+        "period": "lent"
+      },
+      {
+        "id": "lazarus",
+        "offset": -8,
+        "period": "lent"
+      },
+      {
+        "id": "palm",
+        "offset": -7,
+        "period": "lent",
+        "key": true
+      },
+      {
+        "id": "holymon",
+        "offset": -6,
+        "to": -4,
+        "period": "holy"
+      },
+      {
+        "id": "thursday",
+        "offset": -3,
+        "period": "holy",
+        "key": true
+      },
+      {
+        "id": "friday",
+        "offset": -2,
+        "period": "holy",
+        "key": true
+      },
+      {
+        "id": "saturday",
+        "offset": -1,
+        "period": "holy",
+        "key": true
+      },
+      {
+        "id": "pascha",
+        "offset": 0,
+        "period": "after",
+        "key": true
+      },
+      {
+        "id": "bright",
+        "offset": 1,
+        "to": 6,
+        "period": "after"
+      },
+      {
+        "id": "thomas",
+        "offset": 7,
+        "period": "after"
+      },
+      {
+        "id": "radonitsa",
+        "offset": 9,
+        "period": "after",
+        "key": true
+      },
+      {
+        "id": "myrrh",
+        "offset": 14,
+        "period": "after"
+      },
+      {
+        "id": "paralytic",
+        "offset": 21,
+        "period": "after"
+      },
+      {
+        "id": "midfeast",
+        "offset": 24,
+        "period": "after"
+      },
+      {
+        "id": "samaritan",
+        "offset": 28,
+        "period": "after"
+      },
+      {
+        "id": "blind",
+        "offset": 35,
+        "period": "after"
+      },
+      {
+        "id": "otdanie",
+        "offset": 38,
+        "period": "after"
+      },
+      {
+        "id": "ascension",
+        "offset": 39,
+        "period": "after",
+        "key": true
+      },
+      {
+        "id": "fathers",
+        "offset": 42,
+        "period": "after"
+      },
+      {
+        "id": "trinitysat",
+        "offset": 48,
+        "period": "after"
+      },
+      {
+        "id": "pentecost",
+        "offset": 49,
+        "period": "after",
+        "key": true
+      },
+      {
+        "id": "spirit",
+        "offset": 50,
+        "period": "after"
+      },
+      {
+        "id": "allsaints",
+        "offset": 56,
+        "period": "after"
+      },
+      {
+        "id": "apostles",
+        "offset": 57,
+        "period": "after"
+      }
     ]
   },
   "church": {
@@ -126,7 +342,6 @@
     }
   },
   "schedules": {
-    "_comment": "status: confirmed — расписание утверждено приходом и публикуется; pending — показывается «Расписание уточняется». Год без записи считается pending.",
     "2026": {
       "status": "confirmed",
       "template": "standard",
@@ -136,7 +351,8 @@
       "status": "pending",
       "template": "standard",
       "source": ""
-    }
+    },
+    "_comment": "status: confirmed — расписание утверждено приходом и публикуется; pending — показывается «Расписание уточняется». Год без записи считается pending."
   },
   "languages": {
     "_comment": "dir — папка на сайте; hreflang — код для поисковиков; locale — для Intl и og:locale.",
@@ -192,7 +408,7 @@
   "pages": {
     "_comment": "Матрица реально существующих страниц: id страницы → язык → файл. Нет ключа языка — перевода нет (переключатель ведёт на главную этого языка с пояснением). lastmod — дата последнего содержательного изменения.",
     "home": {
-      "lastmod": "2026-10-20",
+      "lastmod": "2026-12-25",
       "ru": "ru/index.html",
       "lt": "lt/index.html",
       "en": "en/index.html",

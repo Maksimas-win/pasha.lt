@@ -60,6 +60,7 @@
       lastKey = key;
       startCountdown();
       revealEnhanced();
+      document.dispatchEvent(new CustomEvent('pasha:render')); // scene.js заново подключает путь
     }
     return state;
   }
@@ -93,7 +94,7 @@
 
   /* ── Кнопки, работающие только с JavaScript: показать и обработать (делегирование) ── */
   function revealEnhanced() {
-    var sel = '[data-copy-address],[data-ics-title]' + (navigator.share || (navigator.clipboard && window.isSecureContext) ? ',[data-share]' : '');
+    var sel = '[data-copy-address],[data-ics-title],[data-ics-path]' + (navigator.share || (navigator.clipboard && window.isSecureContext) ? ',[data-share]' : '');
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.hidden = false; });
   }
   function status(btn, text) {
@@ -114,17 +115,46 @@
     else lines.push('DTSTART;VALUE=DATE:' + btn.getAttribute('data-ics-date'));
     lines.push('SUMMARY:' + icsEscape(btn.getAttribute('data-ics-title')), 'LOCATION:' + icsEscape(btn.getAttribute('data-ics-location')),
       'URL:' + location.origin + location.pathname, 'END:VEVENT', 'END:VCALENDAR');
+    saveIcs(lines, btn.getAttribute('data-ics-file') || 'pascha.ics');
+  }
+  /** Все дни пути одним файлом: каждое событие — «весь день». */
+  function downloadPath() {
+    var path = C.getPath(D.site, now()), t = D.t.path;
+    if (!path) return;
+    var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//pasha.lt//path//RU', 'CALSCALE:GREGORIAN'];
+    path.items.forEach(function (i) {
+      lines.push('BEGIN:VEVENT', 'UID:path-' + path.year + '-' + i.id + '@pasha.lt', 'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + C.iso(i.date).replace(/-/g, ''), 'DTEND;VALUE=DATE:' + C.iso(C.addDays(i.endDate, 1)).replace(/-/g, ''),
+        'SUMMARY:' + icsEscape(t.items[i.id].name), 'DESCRIPTION:' + icsEscape(t.items[i.id].text), 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    saveIcs(lines.map(foldIcs), 'pascha-path-' + path.year + '.ics');
+  }
+  /** Строка .ics не длиннее 75 байт (RFC 5545): кириллица занимает два байта. */
+  function foldIcs(line) {
+    var out = '', n = 0;
+    Array.from(line).forEach(function (ch) {
+      var b = new Blob([ch]).size;
+      if (n + b > 74) { out += '\r\n '; n = 1; }
+      out += ch; n += b;
+    });
+    return out;
+  }
+  function saveIcs(lines, name) {
     var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = btn.getAttribute('data-ics-file') || 'pascha.ics';
+    a.href = URL.createObjectURL(blob); a.download = name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('[data-copy-address],[data-ics-title],[data-share]');
+    var btn = e.target.closest('[data-copy-address],[data-ics-title],[data-ics-path],[data-share]');
     if (!btn) return;
     if (btn.hasAttribute('data-copy-address')) {
       copyText(btn.getAttribute('data-copy-address'), function (ok) { status(btn, btn.getAttribute(ok ? 'data-copied' : 'data-copy-fail')); });
+    } else if (btn.hasAttribute('data-ics-path')) {
+      downloadPath();
     } else if (btn.hasAttribute('data-ics-title')) {
       downloadIcs(btn);
     } else if (btn.hasAttribute('data-share')) {
@@ -192,6 +222,8 @@
       return ok;
     } catch (e) { return false; }
   }
+
+  window.PASHA_NOW = now; // то же «сейчас» (с учётом ?date=) для scene.js
 
   function init() {
     refresh();

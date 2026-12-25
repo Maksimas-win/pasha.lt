@@ -35,7 +35,7 @@
 <link rel="manifest" href="../manifest.json?v=a8832800">
 <link rel="preload" href="../fonts/spectral-light.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=a1c358bd">
+<link rel="stylesheet" href="../css/style.css?v=fb7efd60">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -80,7 +80,7 @@
 </script>
 <!-- @/region head -->
 </head>
-<body data-lang="ru" data-schedule-href="#schedule" data-meaning-href="../ru/smysl-pashi.html">
+<body class="home" data-lang="ru" data-schedule-href="#schedule" data-meaning-href="../ru/smysl-pashi.html">
 
 <!-- Шапка (встраивается при сборке: tools/build.mjs) -->
 <header id="site-header">
@@ -149,13 +149,72 @@
 
 <!-- Главный экран: заголовок и панель с датой Пасхи (данные — data/site.json) -->
 <section class="hero" aria-labelledby="hero-title">
+<!-- @region herostage -->
+<div class="art" data-art aria-hidden="true"><img class="art__img" alt="" loading="lazy" decoding="async" width="1600" height="900" src="../images/scene/morning-1600.webp?v=43b3a7e5"><canvas></canvas></div>
+<!-- @/region herostage -->
   <div class="container">
 <!-- @region hero -->
-<div data-region="hero" data-mode="C" class="hero__grid"><div class="hero__text"><p class="hero__kicker">Православная Пасха 2027</p><h1 class="hero__title" id="hero-title">Светлое Христово<br>Воскресение</h1><p class="hero__lead">Храм Рождества Христова в Букишкисе приглашает на пасхальное богослужение. Здесь — дата праздника, расписание, порядок ночной службы и дорога к храму.</p><div class="hero__actions"><a href="#schedule" class="btn btn--gold">Расписание</a><a href="#route" class="btn btn--outline">Как добраться</a></div></div><aside class="hero__panel" aria-label="Дата Пасхи и расписание"><p class="panel__label">Следующая православная Пасха</p><p class="panel__date"><time datetime="2027-05-02"><span class="panel__day">2</span> <span class="panel__month">мая</span></time></p><p class="panel__sub">Воскресенье, 2027</p><p class="panel__status"><strong>Пасхальное богослужение</strong><br>Суббота, 1 мая, начало в 23:30</p><details class="panel__more"><summary>Западные христиане празднуют Пасху 28 марта 2027 г.</summary><p>Православная Церковь определяет дату Пасхи по юлианскому календарю, поэтому она часто не совпадает с западной.</p></details><div class="panel__actions"><button type="button" class="btn btn--ghost" data-ics-start="20270501T203000Z" data-ics-title="Пасхальное богослужение 2027" data-ics-location="Храм Рождества Христова в Букишкисе, Sodų g. 8, Bukiškis, Lietuva" data-ics-file="pascha-2027.ics" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>Добавить в календарь</button></div></aside></div>
+<div data-region="hero" data-mode="C" class="hero__grid"><div class="hero__text"><p class="hero__kicker">Православная Пасха 2027</p><h1 class="hero__title" id="hero-title">Светлое Христово<br>Воскресение</h1><p class="hero__lead">Храм Рождества Христова в Букишкисе приглашает на пасхальное богослужение. Здесь — дата праздника, расписание, порядок ночной службы и дорога к храму.</p><div class="hero__actions"><a href="#schedule" class="btn btn--gold">Расписание</a><a href="#route" class="btn btn--outline">Как добраться</a></div></div><aside class="hero__panel" aria-label="Дата Пасхи и расписание"><div class="panel__cell panel__cell--date"><p class="panel__label">Следующая православная Пасха</p><p class="panel__date"><time datetime="2027-05-02"><span class="panel__day">2</span> <span class="panel__month">мая</span></time></p><p class="panel__sub">Воскресенье, 2027</p></div><div class="panel__cell panel__cell--left"><p class="panel__label">До Пасхи</p><p class="panel__big">128 дней</p><p class="panel__sub">Начало поста: <a href="#way">15 марта</a></p></div><div class="panel__cell"><p class="panel__status"><strong>Пасхальное богослужение</strong><br>Суббота, 1 мая, начало в 23:30</p><details class="panel__more"><summary>Западные христиане празднуют Пасху 28 марта 2027 г.</summary><p>Православная Церковь определяет дату Пасхи по юлианскому календарю, поэтому она часто не совпадает с западной.</p></details></div><div class="panel__cell panel__actions"><button type="button" class="btn btn--ghost" data-ics-start="20270501T203000Z" data-ics-title="Пасхальное богослужение 2027" data-ics-location="Храм Рождества Христова в Букишкисе, Sodų g. 8, Bukiškis, Lietuva" data-ics-file="pascha-2027.ics" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>Добавить в календарь</button></div></aside></div>
 <!-- @/region hero -->
   </div>
 </section>
 
+
+<!-- Путь к Пасхе: все дни (data/site.json → calendar.path) -->
+<!-- @region cycle -->
+<section data-region="cycle" data-mode="C" class="section way" id="way" aria-labelledby="way-heading"><div class="container"><div class="section-head way__intro"><h2 class="section-title" id="way-heading">Путь к Пасхе 2027</h2><p class="section-lead">Каждая свеча — один день. Ведите огонь по пути: от первой подготовительной недели через пост к Пасхе и дальше, до Троицы.</p></div></div><div class="way__dial" data-way hidden><canvas class="way__canvas" aria-hidden="true"></canvas><input class="way__range" type="range" min="-77" max="57" step="1" value="0" aria-label="День на пути к Пасхе"><div class="container way__readout"><button type="button" class="way__btn" data-way-step="-1" aria-label="Предыдущее событие"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="way__card" data-way-card></div><button type="button" class="way__btn" data-way-step="1" aria-label="Следующее событие"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="container"><p class="way__status">Путь начнётся через 51 день: 14 февраля.</p><div class="chapters"><details class="chapter chapter--prep" open data-active><summary class="chapter__head"><h3 class="chapter__title">Подготовка к посту</h3><span class="chapter__range">14 февраля – 14 марта</span></summary><ol class="chapter__list"><li class="stop is-next" data-offset="-77" data-id="zacchaeus"><time class="stop__date" datetime="2027-02-14">14 февраля<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о Закхее <span class="stop__badge">ближайшее</span></p><p class="stop__text">Первое напоминание о близком посте: желание увидеть Христа (Лк 19:1–10).</p></div></li><li class="stop is-future" data-offset="-70" data-id="publican"><time class="stop__date" datetime="2027-02-21">21 февраля<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о мытаре и фарисее</p><p class="stop__text">Урок смиренной молитвы (Лк 18:10–14). В следующую седмицу нет поста в среду и пятницу.</p></div></li><li class="stop is-future" data-offset="-63" data-id="prodigal"><time class="stop__date" datetime="2027-02-28">28 февраля<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о блудном сыне</p><p class="stop__text">Притча о возвращении к Отцу (Лк 15:11–32).</p></div></li><li class="stop is-future" data-offset="-57" data-id="memorial"><time class="stop__date" datetime="2027-03-06">6 марта<span class="stop__wd">суббота</span></time><div class="stop__body"><p class="stop__name">Вселенская родительская суббота</p><p class="stop__text">Мясопустная суббота: Церковь молится обо всех усопших христианах.</p></div></li><li class="stop is-future" data-offset="-56" data-id="judgment"><time class="stop__date" datetime="2027-03-07">7 марта<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о Страшном Суде</p><p class="stop__text">О делах милосердия (Мф 25:31–46). Последний день перед постом, когда едят мясо.</p></div></li><li class="stop is-future" data-offset="-55" data-id="cheese"><time class="stop__date" datetime="2027-03-08">8–14 марта</time><div class="stop__body"><p class="stop__name">Сырная седмица (Масленица)</p><p class="stop__text">Мяса уже не едят. Рыба, яйца и молочное разрешены каждый день.</p></div></li><li class="stop is-future stop--key" data-offset="-49" data-id="forgiveness"><time class="stop__date" datetime="2027-03-14">14 марта<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Прощёное воскресенье</p><p class="stop__text">Последний день перед постом. Вечером просят друг у друга прощения.</p></div></li></ol></details><details class="chapter chapter--lent" open><summary class="chapter__head"><h3 class="chapter__title">Великий пост</h3><span class="chapter__range">15 марта – 25 апреля</span></summary><ol class="chapter__list"><li class="stop is-future stop--key" data-offset="-48" data-id="lent"><time class="stop__date" datetime="2027-03-15">15 марта<span class="stop__wd">понедельник</span></time><div class="stop__body"><p class="stop__name">Начало Великого поста</p><p class="stop__text">Чистый понедельник. С понедельника по четверг читается Великий канон прп. Андрея Критского.</p></div></li><li class="stop is-future" data-offset="-48" data-id="week1"><time class="stop__date" datetime="2027-03-15">15–21 марта</time><div class="stop__body"><p class="stop__name">1-я седмица</p><p class="stop__text">Воскресенье: Торжество Православия, память о восстановлении иконопочитания в 843 году.</p></div></li><li class="stop is-future" data-offset="-41" data-id="week2"><time class="stop__date" datetime="2027-03-22">22–28 марта</time><div class="stop__body"><p class="stop__name">2-я седмица</p><p class="stop__text">Суббота: поминовение усопших. Воскресенье: память свт. Григория Паламы.</p></div></li><li class="stop is-future" data-offset="-34" data-id="week3"><time class="stop__date" datetime="2027-03-29">29 марта – 4 апреля</time><div class="stop__body"><p class="stop__name">3-я седмица</p><p class="stop__text">Суббота: поминовение усопших. Воскресенье: Крестопоклонное, Крест износят для поклонения.</p></div></li><li class="stop is-future" data-offset="-27" data-id="week4"><time class="stop__date" datetime="2027-04-05">5–11 апреля</time><div class="stop__body"><p class="stop__name">4-я седмица, Крестопоклонная</p><p class="stop__text">Суббота: поминовение усопших. Воскресенье: память прп. Иоанна Лествичника.</p></div></li><li class="stop is-future" data-offset="-20" data-id="week5"><time class="stop__date" datetime="2027-04-12">12–18 апреля</time><div class="stop__body"><p class="stop__name">5-я седмица</p><p class="stop__text">Воскресенье: память прп. Марии Египетской.</p></div></li><li class="stop is-future" data-offset="-17" data-id="standing"><time class="stop__date" datetime="2027-04-15">15 апреля<span class="stop__wd">четверг</span></time><div class="stop__body"><p class="stop__name">Четверг Великого канона</p><p class="stop__text">Канон читают целиком, с житием прп. Марии Египетской. Утреню обычно служат накануне вечером.</p></div></li><li class="stop is-future" data-offset="-15" data-id="akathist"><time class="stop__date" datetime="2027-04-17">17 апреля<span class="stop__wd">суббота</span></time><div class="stop__body"><p class="stop__name">Суббота Акафиста</p><p class="stop__text">Похвала Пресвятой Богородицы.</p></div></li><li class="stop is-future" data-offset="-13" data-id="week6"><time class="stop__date" datetime="2027-04-19">19–25 апреля</time><div class="stop__body"><p class="stop__name">6-я седмица, ваий</p><p class="stop__text">Последняя седмица перед Страстной.</p></div></li><li class="stop is-future" data-offset="-8" data-id="lazarus"><time class="stop__date" datetime="2027-04-24">24 апреля<span class="stop__wd">суббота</span></time><div class="stop__body"><p class="stop__name">Лазарева суббота</p><p class="stop__text">Христос воскрешает Лазаря (Ин 11:1–45).</p></div></li><li class="stop is-future stop--key" data-offset="-7" data-id="palm"><time class="stop__date" datetime="2027-04-25">25 апреля<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Вход Господень в Иерусалим</p><p class="stop__text">Вербное воскресенье.</p></div></li></ol></details><details class="chapter chapter--holy" open><summary class="chapter__head"><h3 class="chapter__title">Страстная седмица</h3><span class="chapter__range">26 апреля – 1 мая</span></summary><ol class="chapter__list"><li class="stop is-future" data-offset="-6" data-id="holymon"><time class="stop__date" datetime="2027-04-26">26–28 апреля</time><div class="stop__body"><p class="stop__name">Великие понедельник, вторник и среда</p><p class="stop__text">Последние дни проповеди Христа перед Его Страданиями.</p></div></li><li class="stop is-future stop--key" data-offset="-3" data-id="thursday"><time class="stop__date" datetime="2027-04-29">29 апреля<span class="stop__wd">четверг</span></time><div class="stop__body"><p class="stop__name">Великий Четверг</p><p class="stop__text">Тайная Вечеря. Вечером читают двенадцать Страстных Евангелий.</p></div></li><li class="stop is-future stop--key" data-offset="-2" data-id="friday"><time class="stop__date" datetime="2027-04-30">30 апреля<span class="stop__wd">пятница</span></time><div class="stop__body"><p class="stop__name">Великая Пятница</p><p class="stop__text">Распятие и смерть Спасителя. Вынос Плащаницы.</p></div></li><li class="stop is-future stop--key" data-offset="-1" data-id="saturday"><time class="stop__date" datetime="2027-05-01">1 мая<span class="stop__wd">суббота</span></time><div class="stop__body"><p class="stop__name">Великая Суббота</p><p class="stop__text">Христос во гробе. В этот день освящают пасхальную пищу, а к ночи собираются в храме.</p></div></li></ol></details><details class="chapter chapter--after" open><summary class="chapter__head"><h3 class="chapter__title">Пасха и пятьдесят дней радости</h3><span class="chapter__range">2 мая – 27 июня</span></summary><ol class="chapter__list"><li class="stop is-future stop--key stop--pascha" data-offset="0" data-id="pascha"><time class="stop__date" datetime="2027-05-02">2 мая<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Пасха. Светлое Христово Воскресение</p><p class="stop__text">Праздник праздников и торжество торжеств.</p></div></li><li class="stop is-future" data-offset="1" data-id="bright"><time class="stop__date" datetime="2027-05-03">3–8 мая</time><div class="stop__body"><p class="stop__name">Светлая седмица</p><p class="stop__text">Всю седмицу Царские врата открыты. Поста нет.</p></div></li><li class="stop is-future" data-offset="7" data-id="thomas"><time class="stop__date" datetime="2027-05-09">9 мая<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Антипасха. Неделя апостола Фомы</p><p class="stop__text">Уверение апостола Фомы (Ин 20:19–31).</p></div></li><li class="stop is-future stop--key" data-offset="9" data-id="radonitsa"><time class="stop__date" datetime="2027-05-11">11 мая<span class="stop__wd">вторник</span></time><div class="stop__body"><p class="stop__name">Радоница</p><p class="stop__text">Пасхальное поминовение усопших.</p></div></li><li class="stop is-future" data-offset="14" data-id="myrrh"><time class="stop__date" datetime="2027-05-16">16 мая<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя жён-мироносиц</p><p class="stop__text">О первых свидетельницах Воскресения (Мк 15:43–16:8).</p></div></li><li class="stop is-future" data-offset="21" data-id="paralytic"><time class="stop__date" datetime="2027-05-23">23 мая<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о расслабленном</p><p class="stop__text">Исцеление у купальни Вифезда (Ин 5:1–15).</p></div></li><li class="stop is-future" data-offset="24" data-id="midfeast"><time class="stop__date" datetime="2027-05-26">26 мая<span class="stop__wd">среда</span></time><div class="stop__body"><p class="stop__name">Преполовение Пятидесятницы</p><p class="stop__text">Половина пути от Пасхи до Троицы.</p></div></li><li class="stop is-future" data-offset="28" data-id="samaritan"><time class="stop__date" datetime="2027-05-30">30 мая<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о самаряныне</p><p class="stop__text">Беседа Христа у колодца Иакова (Ин 4:5–42).</p></div></li><li class="stop is-future" data-offset="35" data-id="blind"><time class="stop__date" datetime="2027-06-06">6 июня<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя о слепом</p><p class="stop__text">Исцеление слепорождённого (Ин 9:1–38).</p></div></li><li class="stop is-future" data-offset="38" data-id="otdanie"><time class="stop__date" datetime="2027-06-09">9 июня<span class="stop__wd">среда</span></time><div class="stop__body"><p class="stop__name">Отдание Пасхи</p><p class="stop__text">Последний день пасхального приветствия.</p></div></li><li class="stop is-future stop--key" data-offset="39" data-id="ascension"><time class="stop__date" datetime="2027-06-10">10 июня<span class="stop__wd">четверг</span></time><div class="stop__body"><p class="stop__name">Вознесение Господне</p><p class="stop__text">Сороковой день, считая от Пасхи.</p></div></li><li class="stop is-future" data-offset="42" data-id="fathers"><time class="stop__date" datetime="2027-06-13">13 июня<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Память отцов I Вселенского Собора</p><p class="stop__text">Собор в Никее, 325 год.</p></div></li><li class="stop is-future" data-offset="48" data-id="trinitysat"><time class="stop__date" datetime="2027-06-19">19 июня<span class="stop__wd">суббота</span></time><div class="stop__body"><p class="stop__name">Троицкая родительская суббота</p><p class="stop__text">Молитва обо всех усопших накануне Троицы.</p></div></li><li class="stop is-future stop--key" data-offset="49" data-id="pentecost"><time class="stop__date" datetime="2027-06-20">20 июня<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">День Святой Троицы</p><p class="stop__text">Пятидесятница: сошествие Святого Духа на апостолов.</p></div></li><li class="stop is-future" data-offset="50" data-id="spirit"><time class="stop__date" datetime="2027-06-21">21 июня<span class="stop__wd">понедельник</span></time><div class="stop__body"><p class="stop__name">День Святого Духа</p><p class="stop__text">Начало троицкой седмицы, когда нет поста в среду и пятницу.</p></div></li><li class="stop is-future" data-offset="56" data-id="allsaints"><time class="stop__date" datetime="2027-06-27">27 июня<span class="stop__wd">воскресенье</span></time><div class="stop__body"><p class="stop__name">Неделя всех святых</p><p class="stop__text">Завершение пасхального круга.</p></div></li><li class="stop is-future" data-offset="57" data-id="apostles"><time class="stop__date" datetime="2027-06-28">28 июня<span class="stop__wd">понедельник</span></time><div class="stop__body"><p class="stop__name">Начало Петрова поста</p><p class="stop__text">Пост до дня апостолов Петра и Павла, 12 июля.</p></div></li></ol></details></div><div class="way__foot"><p>Даты вычислены по церковному уставу. Время служб смотрите в расписании.</p><button type="button" class="btn btn--outline" data-ics-path hidden>Все даты в календарь</button></div></div></section>
+<!-- @/region cycle -->
+
+<!-- Расписание (data/site.json → schedules) -->
+<section class="section section--band" id="schedule" aria-labelledby="schedule-heading">
+  <div class="container">
+<!-- @region schedule -->
+<div data-region="schedule" data-mode="C"><div class="section-head"><h2 class="section-title" id="schedule-heading">Пасхальные богослужения 2027</h2><p class="section-lead">Храм Рождества Христова в Букишкисе</p></div><p class="section-lead">Службы, опубликованные в приходском календаре. Время указано для Литвы.</p><ol class="days days--published"><li class="day"><div class="day__head"><h3 class="day__title">Суббота, 1 мая 2027 г.</h3></div><ol class="day__items"><li class="slot"><time class="slot__time" datetime="2027-05-01T20:30:00.000Z">23:30</time><p class="slot__text"><strong>Пасхальная полунощница, крестный ход и ночное богослужение</strong></p></li></ol></li><li class="day"><div class="day__head"><h3 class="day__title">Воскресенье, 2 мая 2027 г.</h3></div><ol class="day__items"><li class="slot"><time class="slot__time" datetime="2027-05-02T06:00:00.000Z">09:00</time><p class="slot__text"><strong>Обедница</strong></p></li></ol></li></ol><p class="schedule-status">Время освящения пасхальной пищи уточняйте в объявлениях прихода.</p><p class="schedule-status">Календарь обновлён: <time datetime="2026-12-24T21:21:51.016Z">24 декабря 2026 г. в 23:21</time></p><p class="schedule-more"><a href="https://bukiski-hram.net/ru/schedule.html" target="_blank" rel="noopener" class="link-arrow">Расписание храма на весь год<span class="visually-hidden"> (откроется в новой вкладке)</span></a></p></div>
+<!-- @/region schedule -->
+  </div>
+</section>
+
+<!-- Порядок пасхальной ночи: храм меняется вместе со службой (js/scene.js) -->
+<section class="night" aria-labelledby="night-heading">
+<!-- @region nightstage -->
+<div class="stage stage--church stage--night" data-stage="night" aria-hidden="true"><div class="stage__frame">
+      <img class="stage__img stage__img--night" alt="" src="../images/scene/church-night-1000.webp?v=b9bd990e" srcset="../images/scene/church-night-1000.webp?v=b9bd990e 1000w, ../images/scene/church-night-1600.webp?v=d596c54a 1600w" sizes="(max-width: 760px) 245vw, max(100vw, 187vh)" width="1600" height="858" loading="lazy" decoding="async">
+      <img class="stage__img stage__img--candles" alt="" src="../images/scene/church-candles-1000.webp?v=13624649" srcset="../images/scene/church-candles-1000.webp?v=13624649 1000w, ../images/scene/church-candles-1600.webp?v=10fc1556 1600w" sizes="(max-width: 760px) 245vw, max(100vw, 187vh)" width="1600" height="858" loading="lazy" decoding="async">
+      <img class="stage__img stage__img--day" alt="" src="../images/scene/church-day-1000.webp?v=9bc9dba7" srcset="../images/scene/church-day-1000.webp?v=9bc9dba7 1000w, ../images/scene/church-day-1600.webp?v=0af12d76 1600w" sizes="(max-width: 760px) 245vw, max(100vw, 187vh)" width="1600" height="858" loading="lazy" decoding="async">
+      <canvas class="stage__fx"></canvas></div></div>
+<!-- @/region nightstage -->
+  <div class="night__flow container">
+    <div class="night__card night__card--title">
+      <h2 class="section-title" id="night-heading">Как проходит пасхальная ночь</h2>
+      <p class="section-lead">Ночная служба длится несколько часов. Вот из чего она складывается.</p>
+<!-- @region photonote -->
+<p class="photo-note">Наш храм: художественное изображение по приходской фотографии.</p>
+<!-- @/region photonote -->
+    </div>
+    <ol class="night__steps">
+      <li class="night__step"><div class="night__card">
+        <h3 class="step__title">Полунощница</h3>
+        <p>В полутьме читается канон Великой Субботы. Это последние минуты ожидания у Гроба Господня.</p>
+      </div></li>
+      <li class="night__step"><div class="night__card">
+        <h3 class="step__title">Крестный ход</h3>
+        <p>Со свечами все обходят храм с пением. Перед закрытыми дверями начинается пасхальная утреня.</p>
+      </div></li>
+      <li class="night__step"><div class="night__card">
+        <h3 class="step__title">Пасхальная утреня</h3>
+        <p>«Христос воскресе!» — «Воистину воскресе!» Поётся пасхальный канон, читается Огласительное слово святителя Иоанна Златоуста.</p>
+      </div></li>
+      <li class="night__step"><div class="night__card">
+        <h3 class="step__title">Божественная литургия</h3>
+        <p>Вершина пасхальной ночи — Причащение Святых Христовых Таин.</p>
+        <p class="steps__more"><a href="../ru/vpervye.html" class="link-arrow">Впервые на пасхальной службе? Что полезно знать</a></p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Светлая часть страницы: после пасхальной ночи наступает утро -->
+<div class="dawn">
 <!-- Пасхальное приветствие на разных языках (data/site.json → greetings) -->
 <!-- @region greetings -->
 <section class="section greet" aria-labelledby="greet-heading" data-greetings>
@@ -203,49 +262,6 @@
 </section>
 <!-- @/region greetings -->
 
-<!-- Расписание (data/site.json → schedules) -->
-<section class="section section--band" id="schedule" aria-labelledby="schedule-heading">
-  <div class="container">
-<!-- @region schedule -->
-<div data-region="schedule" data-mode="C"><div class="section-head"><h2 class="section-title" id="schedule-heading">Пасхальные богослужения 2027</h2><p class="section-lead">Храм Рождества Христова в Букишкисе</p></div><p class="section-lead">Службы, опубликованные в приходском календаре. Время указано для Литвы.</p><ol class="days days--published"><li class="day"><div class="day__head"><h3 class="day__title">Суббота, 1 мая 2027 г.</h3></div><ol class="day__items"><li class="slot"><time class="slot__time" datetime="2027-05-01T20:30:00.000Z">23:30</time><p class="slot__text"><strong>Пасхальная полунощница, крестный ход и ночное богослужение</strong></p></li></ol></li><li class="day"><div class="day__head"><h3 class="day__title">Воскресенье, 2 мая 2027 г.</h3></div><ol class="day__items"><li class="slot"><time class="slot__time" datetime="2027-05-02T06:00:00.000Z">09:00</time><p class="slot__text"><strong>Обедница</strong></p></li></ol></li></ol><p class="schedule-status">Время освящения пасхальной пищи уточняйте в объявлениях прихода.</p><p class="schedule-status">Календарь обновлён: <time datetime="2026-12-24T21:21:51.016Z">24 декабря 2026 г. в 23:21</time></p><p class="schedule-more"><a href="https://bukiski-hram.net/ru/schedule.html" target="_blank" rel="noopener" class="link-arrow">Расписание храма на весь год<span class="visually-hidden"> (откроется в новой вкладке)</span></a></p></div>
-<!-- @/region schedule -->
-  </div>
-</section>
-
-<!-- Порядок пасхальной ночи: последовательность, поэтому с номерами -->
-<section class="section" aria-labelledby="night-heading">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title" id="night-heading">Как проходит пасхальная ночь</h2>
-      <p class="section-lead">Ночная служба длится несколько часов. Вот из чего она складывается.</p>
-    </div>
-    <ol class="steps">
-      <li class="step">
-        <h3 class="step__title">Полунощница</h3>
-        <p>В полутьме читается канон Великой Субботы. Это последние минуты ожидания у Гроба Господня.</p>
-      </li>
-      <li class="step">
-        <h3 class="step__title">Крестный ход</h3>
-        <p>Со свечами все обходят храм с пением. Перед закрытыми дверями начинается пасхальная утреня.</p>
-      </li>
-      <li class="step">
-        <h3 class="step__title">Пасхальная утреня</h3>
-        <p>«Христос воскресе!» — «Воистину воскресе!» Поётся пасхальный канон, читается Огласительное слово святителя Иоанна Златоуста.</p>
-      </li>
-      <li class="step">
-        <h3 class="step__title">Божественная литургия</h3>
-        <p>Вершина пасхальной ночи — Причащение Святых Христовых Таин.</p>
-      </li>
-    </ol>
-    <p class="steps__more"><a href="../ru/vpervye.html" class="link-arrow">Впервые на пасхальной службе? Что полезно знать</a></p>
-  </div>
-</section>
-
-<!-- Пасхальный круг: переходящие дни (data/site.json → calendar.cycle) -->
-<!-- @region cycle -->
-<section data-region="cycle" data-mode="C" class="section cycle" aria-labelledby="cycle-heading"><div class="container"><div class="section-head"><h2 class="section-title" id="cycle-heading">Пасхальный круг 2027</h2><p class="section-lead">Дни, которые каждый год зависят от даты Пасхи.</p></div><ol class="cycle__track"><li class="cycle__item is-next"><time class="cycle__date" datetime="2027-03-15"><span class="cycle__day">15</span><span class="cycle__month">марта</span></time><span class="cycle__name">Начало Великого поста</span><span class="cycle__badge">ближайший</span></li><li class="cycle__item is-future"><time class="cycle__date" datetime="2027-04-25"><span class="cycle__day">25</span><span class="cycle__month">апреля</span></time><span class="cycle__name">Вход Господень в Иерусалим</span></li><li class="cycle__item is-future is-pascha"><time class="cycle__date" datetime="2027-05-02"><span class="cycle__day">2</span><span class="cycle__month">мая</span></time><span class="cycle__name">Пасха</span></li><li class="cycle__item is-future"><time class="cycle__date" datetime="2027-05-11"><span class="cycle__day">11</span><span class="cycle__month">мая</span></time><span class="cycle__name">Радоница</span></li><li class="cycle__item is-future"><time class="cycle__date" datetime="2027-06-09"><span class="cycle__day">9</span><span class="cycle__month">июня</span></time><span class="cycle__name">Отдание Пасхи</span></li><li class="cycle__item is-future"><time class="cycle__date" datetime="2027-06-10"><span class="cycle__day">10</span><span class="cycle__month">июня</span></time><span class="cycle__name">Вознесение Господне</span></li><li class="cycle__item is-future"><time class="cycle__date" datetime="2027-06-20"><span class="cycle__day">20</span><span class="cycle__month">июня</span></time><span class="cycle__name">День Святой Троицы</span></li></ol></div></section>
-<!-- @/region cycle -->
-
 <!-- Слово святителя Иоанна Златоуста -->
 <section class="section" aria-labelledby="quote-heading">
   <div class="container">
@@ -285,6 +301,7 @@
 <!-- @region route -->
 <section class="section route" id="route" aria-labelledby="route-heading" data-region="route"><div class="container"><div class="route__grid"><div class="route__intro"><h2 class="section-title" id="route-heading">Как добраться</h2><p class="section-lead">Двери храма открыты для всех — и для тех, кто молится с детства, и для тех, кто приходит впервые.</p></div><div class="route-card"><p class="route-card__church">Храм Рождества Христова в Букишкисе</p><address class="route-card__address" data-address>Sodų g. 8<br>LT-14182 Bukiškis<br>Avižienių sen., Vilniaus r. sav.<br>Lietuva</address><p class="route-card__place">Букишкис (Bukiškis), Вильнюсский район, Литва</p><div class="route-card__actions"><a class="btn btn--gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=54.76091%2C25.207621" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Проложить маршрут<span class="visually-hidden"> (откроется в новой вкладке)</span></a><a class="btn btn--outline" href="tel:+37063693506"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 3.5l2.6 3.6-1.7 2.3a12 12 0 0 0 7.1 7.1l2.3-1.7 3.6 2.6-1.5 2.6c-.4.6-1 .9-1.7.9C9.8 20.9 3.1 14.2 3.1 6.7c0-.7.3-1.3.9-1.7z"/></svg>+370 636 93 506</a><button type="button" class="btn btn--ghost" data-copy-address="Sodų g. 8, Bukiškis, LT-14182, Avižienių sen., Vilniaus r. sav., Lietuva" data-copied="Адрес скопирован" data-copy-fail="Не удалось скопировать. Выделите адрес вручную." hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>Скопировать адрес</button></div><p><a class="btn btn--outline" href="https://hram.lt/bus/guide/ru.html" target="_blank" rel="noopener noreferrer">Автобусы к храму · 27.12.2026 – 10.01.2027 ↗</a></p><p class="route-card__note">Маршрут откроется в Google Картах по координатам храма.</p><p class="route-card__status" data-copy-status role="status" aria-live="polite"></p></div></div></div></section>
 <!-- @/region route -->
+</div>
 
 </main>
 
@@ -343,11 +360,14 @@
 <!-- @/region footer -->
 </footer>
 <!-- @region scripts -->
-<script src="../js/data/site-data.ru.js?v=a5be599a" defer></script>
-<script src="../js/pascha-core.js?v=bb2b4e67" defer></script>
-<script src="../js/pascha-runtime.js?v=49fc170a" defer></script>
+<script src="../js/data/site-data.ru.js?v=aafaa161" defer></script>
+<script src="../js/pascha-core.js?v=6d448136" defer></script>
+<script src="../js/pascha-runtime.js?v=174dc594" defer></script>
 <script src="../js/navigation.js?v=4798500e" defer></script>
 <script src="../js/animations.js?v=7c9353b2" defer></script>
+<script src="../js/scene.js?v=c613fd16" defer></script>
+<script src="../js/art.js?v=25757c6a" defer></script>
+<script src="../js/smalt.js?v=2926bb74" defer></script>
 <!-- @/region scripts -->
 
 
