@@ -301,6 +301,26 @@ function quickbar(file, lang) {
 </nav>`;
 }
 
+const pic = (rel, name, sizes, attrs) => {
+  const w = [1000, 1600];
+  const src = (n) => asset(rel, `images/scene/${name}-${n}.webp`);
+  return `<img class="stage__img stage__img--${name.split('-')[1]}" alt="" src="${src(w[0])}" srcset="${src(w[0])} ${w[0]}w, ${src(w[1])} ${w[1]}w" sizes="${sizes}" ${attrs}>`;
+};
+/** Первый экран: трёхмерная пасхальная мозаика (js/art.js). Картинка — для просмотра без JavaScript. */
+function heroStage(file) {
+  return `<div class="art" data-art aria-hidden="true"><img class="art__img" alt="" loading="lazy" decoding="async" width="1600" height="900" src="${asset(relRoot(file), 'images/scene/morning-1600.webp')}"><canvas></canvas></div>`;
+}
+/** Пасхальная ночь: четыре состояния одного храма. Тексты русской главной — в ru/index.html. */
+function nightStage(file, lang) {
+  const rel = relRoot(file), sizes = '(max-width: 760px) 245vw, max(100vw, 187vh)';
+  return `<div class="stage stage--church stage--night" data-stage="night" aria-hidden="true"><div class="stage__frame">
+      ${pic(rel, 'church-night', sizes, 'width="1600" height="858" loading="lazy" decoding="async"')}
+      ${pic(rel, 'church-candles', sizes, 'width="1600" height="858" loading="lazy" decoding="async"')}
+      ${pic(rel, 'church-day', sizes, 'width="1600" height="858" loading="lazy" decoding="async"')}
+      <canvas class="stage__fx"></canvas></div></div>`;
+}
+const photoNote = (lang) => `<p class="photo-note">${esc(i18n[lang].path.photoNote)}</p>`;
+
 /** Пасхальное приветствие на разных языках (статично; смена — в pascha-runtime.js). */
 function greetings(lang) {
   const t = i18n[lang].greet, all = site.greetings.items;
@@ -360,7 +380,7 @@ function articleMeta(file, lang) {
 
 function scripts(file, lang) {
   const rel = relRoot(file);
-  return ['js/data/site-data.' + lang + '.js', 'js/pascha-core.js', 'js/pascha-runtime.js', 'js/navigation.js', 'js/animations.js']
+  return ['js/data/site-data.' + lang + '.js', 'js/pascha-core.js', 'js/pascha-runtime.js', 'js/navigation.js', 'js/animations.js', ...(pageOf(file)?.id === 'home' ? ['js/scene.js', 'js/art.js'] : []), 'js/smalt.js']
     .map((s) => `<script src="${asset(rel, s)}" defer></script>`).join('\n');
 }
 
@@ -395,6 +415,9 @@ function buildRegionPage(file) {
     footer: footer(file, lang, id),
     scripts: scripts(file, lang),
     hero: C.renderHero(ctx),
+    herostage: isHome ? heroStage(file, lang) : '',
+    nightstage: isHome ? nightStage(file, lang) : '',
+    photonote: photoNote(lang),
     countdown: C.renderCountdown(ctx),
     schedule: C.renderSchedule(ctx),
     blessing: C.renderBlessing(ctx),
@@ -435,23 +458,34 @@ function buildLangHome(lang) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 ${headBlock(file, lang, 'home', t.meta.homeTitle, t.meta.homeDescription, { ogTitle: t.meta.homeOgTitle, jsonld: { '@context': 'https://schema.org', '@graph': [churchLd(lang), ...eventsLd(lang)] } })}
 </head>
-<body ${bodyAttrs(lang)}>
+<body class="home" ${bodyAttrs(lang)}>
 <header id="site-header">
 ${header(file, lang, 'home')}
 </header>
 <main id="main-content">
 <section class="hero" aria-labelledby="hero-title">
+  ${heroStage(file, lang)}
   <div class="container">
     ${C.renderHero(ctx)}
   </div>
 </section>
-${greetings(lang)}
+${C.renderCycle(ctx)}
 <section class="section section--band" id="schedule" aria-labelledby="schedule-heading">
   <div class="container">
     ${C.renderSchedule(ctx)}
   </div>
 </section>
-${C.renderCycle(ctx)}
+<section class="night" aria-labelledby="night-heading">
+  ${nightStage(file, lang)}
+  <div class="night__flow container">
+    <div class="night__card night__card--title"><h2 class="section-title" id="night-heading">${esc(t.schedule.night)}</h2>${photoNote(lang)}</div>
+    <ol class="night__steps">
+      ${['midnight_office', 'procession', 'matins', 'liturgy'].map((k) => `<li class="night__step"><div class="night__card"><h3 class="step__title">${esc(t.types[k].name)}</h3><p>${esc(C.cap(t.types[k].note))}.</p></div></li>`).join('\n      ')}
+    </ol>
+  </div>
+</section>
+<div class="dawn">
+${greetings(lang)}
 <section class="section" aria-labelledby="troparion-heading">
   <div class="container">
     <figure class="pull">
@@ -471,6 +505,7 @@ ${routeWithBus(ctx)}
     </div>
   </div>
 </section>
+</div>
 </main>
 <footer id="site-footer">
 ${footer(file, lang, 'home')}
@@ -522,6 +557,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${site.languages[l].hreflang
     </ul>
   </nav>
 </main>
+<script src="${asset('', 'js/smalt.js')}" defer></script>
 </body>
 </html>
 `;
@@ -555,7 +591,7 @@ function buildData() {
   const pick = { timezone: site.timezone, calendar: site.calendar, church: site.church, scheduleTemplates: site.scheduleTemplates, schedules: site.schedules, parishSchedule: site.parishSchedule, languages: site.languages };
   for (const l of LANGS) {
     const t = i18n[l];
-    const strings = { status: t.status, announce: t.announce, countdown: t.countdown, schedule: t.schedule, types: t.types, route: t.route, ui: t.ui, cycle: t.cycle };
+    const strings = { status: t.status, announce: t.announce, countdown: t.countdown, schedule: t.schedule, types: t.types, route: t.route, ui: t.ui, cycle: t.cycle, path: t.path };
     write(`js/data/site-data.${l}.js`, `/* Генерируется командой node tools/build.mjs из data/site.json и data/i18n.json. Не редактировать вручную. */\nwindow.PASHA_DATA = ${JSON.stringify({ site: pick, lang: l, t: strings })};\n`);
   }
 }
