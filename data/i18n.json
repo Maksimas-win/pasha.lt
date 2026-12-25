@@ -214,6 +214,7 @@
       "lead": "Двери храма открыты для всех — и для тех, кто молится с детства, и для тех, кто приходит впервые."
     },
     "footer": {
+      "liturgyGuide": "Путеводитель по Божественной литургии (на русском)",
       "desc": "Сайт прихода храма Рождества Христова в Букишкисе о Светлом Христовом Воскресении.",
       "pagesTitle": "Материалы",
       "churchTitle": "Храм",
@@ -444,6 +445,7 @@
       "lead": "Bažnyčios durys atviros visiems — ir tiems, kurie meldžiasi nuo vaikystės, ir tiems, kurie ateina pirmą kartą."
     },
     "footer": {
+      "liturgyGuide": "Dieviškosios liturgijos vadovas (rusų kalba)",
       "desc": "Bukiškio Kristaus Gimimo stačiatikių parapijos svetainė apie Šventąjį Kristaus Prisikėlimą.",
       "pagesTitle": "Puslapiai",
       "churchTitle": "Bažnyčia",
@@ -631,6 +633,7 @@
       "lead": "The church doors are open to everyone — to those who have prayed since childhood and to those coming for the first time."
     },
     "footer": {
+      "liturgyGuide": "Guide to the Divine Liturgy (in Russian)",
       "desc": "A website of the Orthodox parish of the Nativity of Christ in Bukiškis about the Resurrection of Christ.",
       "pagesTitle": "Pages",
       "churchTitle": "Church",
@@ -837,6 +840,7 @@
       "lead": "Drzwi cerkwi są otwarte dla wszystkich — dla tych, którzy modlą się od dzieciństwa, i dla tych, którzy przychodzą po raz pierwszy."
     },
     "footer": {
+      "liturgyGuide": "Przewodnik po Boskiej Liturgii (po rosyjsku)",
       "desc": "Strona prawosławnej parafii Narodzenia Pańskiego w Bukiszkach o Zmartwychwstaniu Chrystusa.",
       "pagesTitle": "Strony",
       "churchTitle": "Cerkiew",
@@ -1024,6 +1028,7 @@
       "lead": "Двері храму відчинені для всіх — і для тих, хто молиться з дитинства, і для тих, хто приходить уперше."
     },
     "footer": {
+      "liturgyGuide": "Путівник Божественною літургією (російською)",
       "desc": "Сайт православної парафії Різдва Христового в Букішках про Світле Христове Воскресіння.",
       "pagesTitle": "Сторінки",
       "churchTitle": "Храм",
@@ -1211,6 +1216,7 @@
       "lead": "Die Türen der Kirche stehen allen offen — denen, die seit der Kindheit beten, und denen, die zum ersten Mal kommen."
     },
     "footer": {
+      "liturgyGuide": "Wegweiser zur Göttlichen Liturgie (auf Russisch)",
       "desc": "Website der orthodoxen Gemeinde der Geburt Christi in Bukiškis über die Auferstehung Christi.",
       "pagesTitle": "Seiten",
       "churchTitle": "Kirche",

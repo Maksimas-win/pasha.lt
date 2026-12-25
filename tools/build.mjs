@@ -266,6 +266,7 @@ function footer(file, lang, id) {
       <h2 class="footer-col-title">${esc(t.footer.pagesTitle)}</h2>
       <ul class="footer-links">
         ${pages.map((n) => `<li><a href="${n.href}"${n.hreflang ? ` hreflang="${n.hreflang}"` : ''}>${esc(n.label)}</a></li>`).join('\n        ')}
+        <li><a href="https://hram.lt/liturgiya/" hreflang="ru">${esc(t.footer.liturgyGuide)}</a></li>
       </ul>
     </div>
     <div>
@@ -521,6 +522,7 @@ ${LANGS.map((l) => `<link rel="alternate" hreflang="${site.languages[l].hreflang
       ${items}
     </ul>
   </nav>
+  <p class="panel__actions" lang="ru"><a class="btn btn--outline" href="https://hram.lt/liturgiya/" hreflang="ru">${esc(t.footer.liturgyGuide)}</a></p>
 </main>
 </body>
 </html>
