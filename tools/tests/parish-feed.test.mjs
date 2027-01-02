@@ -123,7 +123,8 @@ test('download uses the fixed public endpoint without credentials or redirects',
   } });
   assert.equal(call.url, FEED_URL);
   assert.equal(call.options.credentials, 'omit');
-  assert.equal(call.options.redirect, 'error');
+  // Not followed: a redirect comes back as a 3xx answer and is rejected (next test).
+  assert.equal(call.options.redirect, 'manual');
   assert.equal(call.options.cache, 'no-cache');
   assert.ok(call.options.signal instanceof AbortSignal);
   assert.deepEqual(result, feed());

@@ -4,6 +4,7 @@ import { createReadStream } from 'node:fs';
 import { mkdir, open, rename, unlink } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { SiteAccessError, describeNetworkError, isCdnRefusal, isNoAnswer } from './site-access.mjs';
 
 const require = createRequire(import.meta.url);
 const C = require('../../js/pascha-core.js');
@@ -168,17 +169,35 @@ export async function readReviewedFeed(path) {
   return boundedJson(createReadStream(path));
 }
 
-/** Fixed public origin only: no credentials, redirects or unrestricted URL option. */
+/**
+ * Fixed public origin only: no credentials, redirects or unrestricted URL option.
+ * Redirects are not followed ('manual') and are rejected below, so a CDN challenge stays visible as 307.
+ * Throws SiteAccessError when the Hostinger CDN did not let this runner in (see site-access.mjs).
+ */
 export async function downloadParishFeed({ fetchImpl = globalThis.fetch, timeoutMs = DOWNLOAD_TIMEOUT_MS } = {}) {
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > DOWNLOAD_TIMEOUT_MS) fail('download timeout must be at most 15 seconds');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(new Error('Parish feed download timed out')), timeoutMs);
+  const timedOut = new Error('Parish feed download timed out');
+  const timer = setTimeout(() => controller.abort(timedOut), timeoutMs);
+  const host = new URL(FEED_URL).host;
   try {
-    const response = await fetchImpl(FEED_URL, {
-      method: 'GET', headers: { Accept: 'application/json' },
-      credentials: 'omit', redirect: 'error', cache: 'no-cache', signal: controller.signal
-    });
-    if (response.status !== 200 || response.redirected || (response.url && response.url !== FEED_URL)) fail('download did not return HTTP 200 from the fixed source');
+    let response;
+    try {
+      response = await fetchImpl(FEED_URL, {
+        method: 'GET', headers: { Accept: 'application/json' },
+        credentials: 'omit', redirect: 'manual', cache: 'no-cache', signal: controller.signal
+      });
+    } catch (error) {
+      // No HTTP answer before the time limit, or the connection was never accepted.
+      if (error === timedOut || isNoAnswer(error)) {
+        throw new SiteAccessError(`Parish feed: no answer from ${host}: ${describeNetworkError(error)}`, { cause: error });
+      }
+      throw new Error(`Parish feed: download failed: ${describeNetworkError(error)}`, { cause: error });
+    }
+    if (isCdnRefusal(response)) {
+      throw new SiteAccessError(`Parish feed: ${host} refused this runner: HTTP ${response.status}, server ${response.headers.get('server')}`);
+    }
+    if (response.status !== 200 || response.redirected || (response.url && response.url !== FEED_URL)) fail(`download did not return HTTP 200 from the fixed source (HTTP ${response.status})`);
     if (!/^application\/(?:json|[a-z0-9.+-]+\+json)(?:\s*;|$)/i.test(response.headers.get('content-type') || '')) fail('download is not served as JSON');
     const length = response.headers.get('content-length');
     if (length !== null && (!/^\d+$/.test(length) || Number(length) > MAX_FEED_BYTES)) fail('download exceeds the 2 MB limit or has an invalid Content-Length');

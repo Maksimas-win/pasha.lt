@@ -46,6 +46,10 @@ node tools/check-site.mjs
 
 Даже если импорт не удался, workflow пересобирает сайт из прежнего снимка. После истечения 48 часов предупреждение заменяет часы также в статическом HTML без JavaScript. В конце такой запуск отмечается неуспешным, чтобы сбой источника оставался виден.
 
+Отдельный случай — CDN Hostinger перед bukiski-hram.net не пустил этот сервер GitHub: нет ответа на соединение (ETIMEDOUT, ECONNRESET и т. п.) или ответ 403/307/429 от `server: hcdn`. Тогда импорт завершается кодом 75, задание `refresh` ничего не меняет и оставляет предупреждение «Hostinger CDN refused this runner», а задание «Refresh from a fresh runner» повторяет всю работу на другом сервере. Отказ и там, ответы 5xx и неверные данные — обычный сбой (см. абзац выше). В тексте ошибки записывается причина из `error.cause`, у AggregateError — все адреса. Код — `tools/lib/site-access.mjs`.
+
+Ручной запуск на другой ветке — пробный: та ветка проверяется, но в `main` ничего не отправляется и Pages не пересобирается. Флажок *simulate_refused_runner* при ручном запуске проверяет путь с повтором: первый сервер скачивает ленту с недоступного адреса.
+
 Для существующего зеркала Pages workflow явно запрашивает сборку через официальный Pages API: обычный push с `GITHUB_TOKEN` сам её не запускает. Новые личные токены и изменение источника Pages не требуются. См. [правило GitHub о публикации из ветки](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) и [Request a GitHub Pages build](https://docs.github.com/en/rest/pages/pages#request-a-github-pages-build).
 
 После первой публикации проверьте на обоих адресах точные часы и дату обновления, а в Actions — успешность полного workflow. Успешное сохранение файлов в GitHub само по себе не доказывает доставку на Hostinger.
